@@ -13,13 +13,13 @@ page-class: page detail
 :::: bison-intro
 <div>
 
-Bison reintroduction offers a way to understand how large native herbivores shape grasslands and whether their return can help conserve biodiversity. Long-term experiments at Konza let us follow changes in plant communities, vegetation structure, and responses to drought over decades. Comparisons with cattle-grazed and ungrazed grasslands help identify which effects depend on the grazer and which depend on the setting.
+Bison reintroduction offers a way to understand how large native herbivores shape grasslands and whether their return can help conserve biodiversity. Long-term experiments at Konza let us follow changes in plant communities and responses to drought over decades.
 
-These effects extend beyond the plants bison eat. Grazing changes the fuels available for fire, while trampling and wallowing create patches with different soils, vegetation, and water conditions. Projects across the lab connect these changes to woody plant establishment, pollinator habitat, and the microbial communities found in wallows. A recurring question is when reintroducing bison supports biodiversity and resilience, and where additional management is needed.
+Bison grazing changes the fuels available for fire, while trampling and wallowing create patches with different soils, vegetation, and water conditions. Projects across the lab connect these changes to woody plant establishment, pollinator habitat, and the microbial communities found in wallows. A recurring question is when reintroducing bison supports biodiversity and resilience, and where additional management is needed.
 
-We are also asking more questions about the bison themselves: where they spend time after a fire, which patches they return to graze, and whether restoring open vegetation brings them back to areas that have provided poor forage for decades. This connects the ecological effects of bison with the habitat conditions that sustain them.
+In recent years we are also asking more questions about the bison themselves: where they spend time, which patches they return to graze, and whether restoring open vegetation brings them back to areas they have avoided for years. This connects the ecological effects of bison with the habitat conditions that sustain them.
 
-Grazing lawns are one example. By repeatedly grazing the same patch, bison can keep grasses short and gain access to high-quality regrowth. Wallows are another: the depressions bison create can collect drinking water after rain and, in some soils, access to salts. We are interested in when these changes influence where bison go next.
+
 
 </div>
 
@@ -32,7 +32,7 @@ Grazing lawns are one example. By repeatedly grazing the same patch, bison can k
 </p>
 <div class="slide-caption">
 <p><strong>An autumn calf</strong></p>
-<p>A late-born calf at Konza in autumn 2020. Calves born this late can face a difficult first winter, but this one made it through! Konza’s long-term records of bison weights and births help us study how the herd responds to changing conditions.</p>
+<p>A late-born calf at Konza in autumn 2020. Calves born this late can face a difficult first winter, but this one made it through! Konza’s long-term records of bison weights and births help study how the herd responds to changing conditions.</p>
 </div>
 
 :::

@@ -16,7 +16,7 @@ To understand how global change affects grasslands, we draw on community ecology
 
 -   Shifts in dominant species can reshape communities. As strong competitors such as tall grasses or woody plants become more abundant, grassland plant diversity often declines sharply.
 -   Habitat heterogeneity created by grazers and localized disturbances.
--   Following a change in disturbance, grassland communities can take years to decades to reach a new state---we refer to this as long transients.
+-   Following changes in key drivers, grassland communities can take years to decades to reach a new state---we refer to this as long transients.
 
 ## Representative papers
 
