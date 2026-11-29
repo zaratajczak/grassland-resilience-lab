@@ -40,7 +40,7 @@ Fire and bison shape prairie vegetation, while the resulting patches influence b
 ::: panel-text
 ## [Community ecology and biodiversity](community-biodiversity-drivers-and-conservation.html)
 
-Grassland diversity depends on interactions among disturbance, dominant species, and habitat. Our research examines how fire, grazing, and woody encroachment affect plant and animal communities.
+Our research examines how fire, grazing, and woody encroachment affect plant and animal communities. This includes measures of biodiversity, species dominance, and more.
 
 [Click here to learn more []{aria-hidden="true"}](community-biodiversity-drivers-and-conservation.html){.learn aria-label="Learn more about Community ecology and biodiversity"}
 :::
@@ -58,7 +58,7 @@ Grassland diversity depends on interactions among disturbance, dominant species,
 ::: panel-text
 ## [Woody plant encroachment](woody-plant-encroachment.html)
 
-Shrubs and trees are expanding into grasslands around the world, and in the process drastically altering biota and ecosystem function. A central question is how competition, clonal growth, and feedbacks with fire allow woody plants to spread and persist---and where management can interrupt those processes.
+Woody encroachment, the expansion of shrubs and trees into grasslands, is one of the most widespread and acute threats to grasslands. We are working to develop a strong conceptual and mechanistic understanding of woody encroachment in tallgrass prairies and beyond.
 
 [Click here to learn more []{aria-hidden="true"}](woody-plant-encroachment.html){.learn aria-label="Learn more about Woody plant encroachment"}
 :::
@@ -76,7 +76,7 @@ Shrubs and trees are expanding into grasslands around the world, and in the proc
 ::: panel-text
 ## [Resilience and restoration](restoration-and-resilience.html)
 
-What allows an ecosystem to persist through disturbance, and what makes recovery possible after drastic shifts between alternative states? Work in this area includes both measures of ecological resilience, and frameworks to help make such measurements.
+What allows an ecosystem to persist through disturbance, while others undergo drastic lasting changes? Our work in this area includes both measures of ecological resilience, and frameworks to help make such measurements.
 
 [Click here to learn more []{aria-hidden="true"}](restoration-and-resilience.html){.learn aria-label="Learn more about Resilience and restoration"}
 :::
@@ -94,7 +94,7 @@ What allows an ecosystem to persist through disturbance, and what makes recovery
 ::: panel-text
 ## [Remote sensing and scaling](remote-sensing-of-large-scale-long-term-change.html)
 
-Remote sensing is a growing part of our portfolio. High resolution allows us to measure the effects of large-scale experiments in new ways. Work with historical aerial images is allowing us to reconstruct patterns of landscape change over time. And working with satellite data is scaling our inference across space and time---including potential early detection of landcover change.
+Remote sensing is a growing part of our portfolio, and includes historical aerial images, recent high-resolution images (mostly from planes), and satellites.
 
 [Click here to learn more []{aria-hidden="true"}](remote-sensing-of-large-scale-long-term-change.html){.learn aria-label="Learn more about Remote sensing and scaling"}
 :::
