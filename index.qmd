@@ -26,7 +26,7 @@ Kansas State University · Division of Biology
 ::::
 
 ::: home-intro
-Our goal is to better understand the factors that support biodiversity and resilience in grasslands. We examine how fire, grazing, and woody plant encroachment shape these systems, combining theory, field studies, remote sensing and simulations. Our goal is to achieve "applied theory ecology" where we advance general ecological knowledge through projects that also have direct implications for basic ecology, conservation, or management.
+Our goal is to better understand the factors that support biodiversity and resilience in grasslands. We examine how fire, grazing, and woody plant encroachment shape these systems, combining theory, field studies, remote sensing and simulations. Our goal is to achieve "applied theoretical ecology" where we advance general ecological knowledge through projects that also have direct implications for basic ecology, conservation, or management.
 
 [Explore our research](research.html){.learn}
 :::
