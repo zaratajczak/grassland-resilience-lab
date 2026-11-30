@@ -13,14 +13,14 @@ page-class: page standard-page
 
 This page is currently in development. Please feel free to alert us of any issues by emailing Zak at [zarata@ksu.edu](mailto:zarata@ksu.edu).
 
-Explore grassland vegetation and watershed boundaries at Konza Prairie. The landcover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape, hover over a watershed to see its long-term fire interval (or tap for details). Layers can be turned on and off, but most users will probably find having all layers on to be useful.
+Explore grassland vegetation and watershed boundaries at Konza Prairie. The land cover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape, hover over a watershed to see its long-term fire interval (or tap for details). Choose vegetation texture or aerial imagery (2023) as the background. Layers can be turned on and off; increase land-cover transparency to see more of the background.
 
 ```{=html}
 <div class="map-toolbar" aria-label="Map display controls">
   <label><input id="map-watersheds" type="checkbox" checked> Watershed boundaries</label>
   <label><input id="map-grazing" type="checkbox" checked> Grazing perimeters</label>
   <label><input id="map-landcover" type="checkbox" checked> Land cover (2020)</label>
-  <label><input id="map-hillshade" type="checkbox" checked> Vegetation texture</label>
+  <label for="map-background">Background <select id="map-background"><option value="hillshade" selected>Vegetation texture</option><option value="aerial">Aerial imagery (2023)</option><option value="none">None</option></select></label>
   <label class="map-opacity" for="map-transparency">Land-cover transparency <output id="map-transparency-value" for="map-transparency">25%</output><input id="map-transparency" type="range" min="0" max="100" value="25" step="5"></label>
   <button type="button" id="map-reset">Reset view</button>
 </div>
@@ -50,6 +50,8 @@ Fire-treatment information follows the [Konza research-unit key](https://keep.ko
 **Land cover.** The 2020, 2 m classification is from Noble and Ratajczak (2025), *Remote Sensing*. The original classes are herbaceous vegetation, deciduous trees, evergreen trees, shrubs, and other cover. “Other” includes water, gravel roads, and buildings. [Read the publication](https://www.mdpi.com/2072-4292/17/13/2224).
 
 **Vegetation texture.** The underlying `veg_vis.tif` layer is a hillshade derived from LiDAR canopy height. It provides visual texture rather than a quantitative canopy-height scale.
+
+**Aerial imagery.** Natural-color USDA NAIP imagery from 2023, using the mosaic supplied by Zak Ratajczak. The aerial photograph and the 2020 land-cover classification show different years. Select “Aerial imagery (2023)” above and increase land-cover transparency to view the photograph.
 
 ## Source data
 

@@ -11,6 +11,7 @@
     map.createPane('landCover').style.zIndex = 300;
     map.createPane('watershedOutlines').style.zIndex = 400;
     const assets = window.KONZA_ASSETS || {hillshade:'map/hillshade.webp', landcover:'map/landcover.png'};
+    const aerial = L.imageOverlay(assets.aerial || 'map/naip-2023.webp', data.bounds, {pane:'vegetationTexture', attribution:'USDA NAIP aerial imagery (2023); mosaic supplied by Zak Ratajczak'});
     const hillshade = L.imageOverlay(assets.hillshade, data.bounds, {pane:'vegetationTexture', attribution:'LiDAR canopy hillshade: supplied veg_vis layer'}).addTo(map);
     const landcover = L.imageOverlay(assets.landcover, data.bounds, {pane:'landCover', opacity:0.75, className:'categorical-raster', attribution:'Land cover: Noble & Ratajczak (2025)'}).addTo(map);
     const watersheds = L.geoJSON(data.watersheds, {
@@ -40,15 +41,21 @@
     map.options.maxBoundsViscosity = 0.8;
     reset();
     L.control.scale({imperial:false,position:'bottomleft',maxWidth:130}).addTo(map);
-    [['grazing',grazing],['watersheds',watersheds],['landcover',landcover],['hillshade',hillshade]].forEach(([id,layer])=>{
+    [['grazing',grazing],['watersheds',watersheds],['landcover',landcover]].forEach(([id,layer])=>{
       document.getElementById('map-'+id).addEventListener('change',e=>e.target.checked?layer.addTo(map):map.removeLayer(layer));
+    });
+    document.getElementById('map-background').addEventListener('change', e => {
+      map.removeLayer(hillshade);
+      map.removeLayer(aerial);
+      if (e.target.value === 'hillshade') hillshade.addTo(map);
+      if (e.target.value === 'aerial') aerial.addTo(map);
     });
     document.getElementById('map-transparency').addEventListener('input',e=>{
       landcover.setOpacity(1-Number(e.target.value)/100);
       document.getElementById('map-transparency-value').value = e.target.value+'%';
     });
     document.getElementById('map-reset').addEventListener('click',reset);
-    [hillshade,landcover].forEach(layer=>layer.on('error',()=>{
+    [hillshade,aerial,landcover].forEach(layer=>layer.on('error',()=>{
       document.querySelector('.map-hint').textContent='A map image could not load. Please reload this page.';
     }));
     window.addEventListener('resize',()=>map.invalidateSize());

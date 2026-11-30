@@ -62,18 +62,6 @@ Case studies connect fire severity, human exposure, and fire novelty to three br
 
 :::: carousel-slide
 ```{=html}
-<img src="images/mapping-land-cover-around-manhattan-49ec6a36.jpg" alt="Mapping land cover around Manhattan" loading="lazy" decoding="async">
-```
-
-::: slide-caption
-**Mapping land cover around Manhattan**
-
-We combine machine learning with high-resolution aerial imagery to map land cover around Manhattan, Kansas. These maps help us assess wildfire risk where homes and grasslands meet and consider which management responses may be effective. From Brynn Noble's MS thesis; manuscript in revision.
-:::
-::::
-
-:::: carousel-slide
-```{=html}
 <img src="images/food-system-resilience.svg" alt="Food-system resilience: Indicators of national food-system resilience combine socioeconomic access, biophysical capacity, and production diversity. Each dimension contributes to an index for comparing resilience across nations.">
 ```
 
@@ -81,6 +69,18 @@ We combine machine learning with high-resolution aerial imagery to map land cove
 **Food-system resilience**
 
 Indicators of national food-system resilience combine socioeconomic access, biophysical capacity, and production diversity. Each dimension contributes to an index for comparing resilience across nations. [Seekell et al. (2017)](https://doi.org/10.1088/1748-9326/aa5730).
+:::
+::::
+
+:::: carousel-slide
+```{=html}
+<img src="images/mapping-land-cover-around-manhattan-49ec6a36.jpg" alt="Mapping land cover around Manhattan" loading="lazy" decoding="async">
+```
+
+::: slide-caption
+**Mapping land cover around Manhattan**
+
+We combine machine learning with high-resolution aerial imagery to map land cover around Manhattan, Kansas. These maps help us assess wildfire risk where homes and grasslands meet and consider which management responses may be effective. From Brynn Noble's MS thesis; manuscript in revision.
 :::
 ::::
 

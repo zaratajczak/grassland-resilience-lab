@@ -10,7 +10,7 @@ page-class: page standard-page
 
 Outreach is a central part of the lab’s work. We spend time leading field tours, developing classroom materials, meeting with land managers, and helping journalists and filmmakers explain prairie research. These exchanges also shape our research.
 
-For instance, the Konza Environmental Education Program (KEEP), led by Jill Haukos and High School Teachers, has created a [high-school biology module](https://keep.konza.k-state.edu/education/Highschool_Storyline.html){target="_blank" rel="noopener noreferrer"} that currently reaches around 1,000 students per year. Students use the prairie as a lens to learn core biological principles and their home ecoregion at the same time. Our lab has contributed filmed interviews, maps, and graphs to a six-week classroom module.
+For instance, the Konza Environmental Education Program (KEEP), led by Jill Haukos and High School Teachers, has created a [high-school biology module](https://keep.konza.k-state.edu/education/Highschool_Storyline.html){target="_blank" rel="noopener noreferrer"}. This module is currently used in many local and regional high-schools, as a lens to learn core biological principles and their home ecoregion at the same time. Our lab has contributed filmed interviews, maps, and graphs to a six-week classroom module.
 
 ## Teaching
 
