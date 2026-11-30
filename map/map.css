@@ -26,3 +26,5 @@ main:has(> #data) > .quarto-title-block{display:block;background:transparent;col
 #konza-map .leaflet-tooltip{width:250px;max-width:250px;line-height:1.5}
 
 .map-toolbar+.map-legend{margin:0;padding:14px 18px;border:1px solid #ccd1c8;border-top:0;background:var(--panel,#f3f3ec);border-radius:0}
+
+.map-toolbar select{font:inherit;color:inherit;background:#fff;border:1px solid #8a9b90;border-radius:5px;padding:8px;max-width:100%}
