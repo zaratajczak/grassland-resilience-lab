@@ -83,7 +83,7 @@ Bison wallows create patches with different soils, plant communities, and water 
 ::: slide-caption
 **Tracking bison movement and behavior**
 
-On October 30th 2026 we deployed 28 Ceres GPS tags to help us follow bison movement and behavior at Konza Prairie. This screenshot shows the path of one female bison over the course of a week. The path and time labels have been enhanced for visibility.
+On October 30, 2026, we deployed 28 Ceres GPS tags to help us follow bison movement and behavior at Konza Prairie. This screenshot shows the path of one female bison over the course of a week. The path and time labels have been enhanced for visibility.
 
 Basemap: Mapbox / OpenStreetMap; imagery: Maxar.
 :::

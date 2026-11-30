@@ -16,7 +16,7 @@ We're now at the stage of using these sources to link up with satellite data, wi
 
 ## Recurring themes
 
--   High-resolution imagery as a way to scale our monitoring and make cross scale connections.
+-   High-resolution imagery as a way to scale our monitoring and make cross-scale connections.
 -   Reconstructing vegetation history from old aerial photographs and long-term field records.
 -   Detecting woody establishment and expansion before management options narrow.
 -   Linking vegetation change with water resources and habitat.
@@ -60,7 +60,7 @@ High-intensity fire top-killed most shrub stems in watershed 4B at Konza. Howeve
 ::: slide-caption
 **Historical aerial imagery**
 
-Aerial photographs from 1962 and 2021 show changes in woody vegetation at Konza. We have been using these images to reconstruct patterns of land-cover change where we lack long-term on-the-ground data. See Keen et al. (2022) and Dodds et al. (2023) for some of this kind of work we've done with these aerial images.
+Aerial photographs from 1962 and 2021 show changes in woody vegetation at Konza. We have been using these images to reconstruct patterns of land-cover change where we lack long-term on-the-ground data. See Keen et al. (2023) and Dodds et al. (2023) for some of this kind of work we've done with these aerial images.
 :::
 ::::
 
@@ -74,7 +74,7 @@ Aerial photographs from 1962 and 2021 show changes in woody vegetation at Konza.
 ::: slide-caption
 **Comparing land-cover models**
 
-This figure shows the current performance of our model PDOGE (Precision Detection of Grassland Encroachment) compared to commonly used landcover models, NLCD (National Land Cover Database) and Rangeland Analysis Platform (RAP). This graph shows shrub cover across a range of validation watersheds that total 12,473 30 x 30 m pixels.
+This figure shows the current performance of our model PDOGE (Precision Detection of Grassland Encroachment) compared to commonly used land cover models, NLCD (National Land Cover Database) and Rangeland Analysis Platform (RAP). This graph shows shrub cover across a range of validation watersheds that total 12,473 30 x 30 m pixels.
 :::
 ::::
 :::::::::

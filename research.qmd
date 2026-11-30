@@ -76,7 +76,7 @@ Woody encroachment, the expansion of shrubs and trees into grasslands, is one of
 ::: panel-text
 ## [Resilience and restoration](restoration-and-resilience.html)
 
-What allows an ecosystem to persist through disturbance, while others undergo drastic lasting changes? Our work in this area includes both measures of ecological resilience, and frameworks to help make such measurements.
+What allows an ecosystem to persist through disturbance, while others undergo drastic lasting changes? Our work in this area includes both measures of ecological resilience and frameworks to help make such measurements.
 
 [Click here to learn more []{aria-hidden="true"}](restoration-and-resilience.html){.learn aria-label="Learn more about Resilience and restoration"}
 :::

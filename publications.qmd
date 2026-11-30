@@ -30,7 +30,7 @@ page-class: page standard-page
 
 <!-- -->
 
--   <strong><sup>*</sup>Sidney Noble, and Zak Ratajczak</strong> · Effects of Grazer Identity (Bison Versus Cattle) and Woody Encroachment in Mixed Grass Prairies in Adjacent National Parks and National Grasslands. Natural Areas Journal. [DOI](https://doi.org/10.3375/2162-4399-46.1.2)
+-   <strong><sup>*</sup>Sidney Noble and Zak Ratajczak</strong> · Effects of Grazer Identity (Bison Versus Cattle) and Woody Encroachment in Mixed Grass Prairies in Adjacent National Parks and National Grasslands. Natural Areas Journal. [DOI](https://doi.org/10.3375/2162-4399-46.1.2)
 
 <!-- -->
 
@@ -38,7 +38,7 @@ page-class: page standard-page
 
 ## 2025
 
--   <strong><sup>*</sup>Sidney Noble, and Zak Ratajczak</strong> · Restoring Frequent Fire Results in Habitat Improvement for Bison but Minimal Early Reduction of Woody Encroachment. Ecological Restoration. [DOI](https://doi.org/10.3368/er.43.4.288)
+-   <strong><sup>*</sup>Sidney Noble and Zak Ratajczak</strong> · Restoring Frequent Fire Results in Habitat Improvement for Bison but Minimal Early Reduction of Woody Encroachment. Ecological Restoration. [DOI](https://doi.org/10.3368/er.43.4.288)
 
 <!-- -->
 
@@ -50,7 +50,7 @@ page-class: page standard-page
 
 <!-- -->
 
--   <strong><sup>*</sup>Brynn Noble, and Zak Ratajczak</strong> · Combining Open-Source Machine Learning and Publicly Available Aerial Data (NAIP and NEON) to Achieve High-Resolution High-Accuracy Remote Sensing of Grass--Shrub--Tree Mosaics. Remote Sensing 17(13): 2224. [DOI](https://doi.org/10.3390/rs17132224)
+-   <strong><sup>*</sup>Brynn Noble and Zak Ratajczak</strong> · Combining Open-Source Machine Learning and Publicly Available Aerial Data (NAIP and NEON) to Achieve High-Resolution High-Accuracy Remote Sensing of Grass--Shrub--Tree Mosaics. Remote Sensing 17(13): 2224. [DOI](https://doi.org/10.3390/rs17132224)
 
 <!-- -->
 
@@ -90,7 +90,7 @@ page-class: page standard-page
 
 <!-- -->
 
--   <strong><sup>*</sup>Brynn Noble, and Zak Ratajczak</strong> · Bison (Bison bison) dung decays slowly but can still be used to track short- and long-term habitat usage. Transactions of the Kansas Academy of Science. [DOI](https://doi.org/10.1660/062.126.0114)
+-   <strong><sup>*</sup>Brynn Noble and Zak Ratajczak</strong> · Bison (Bison bison) dung decays slowly but can still be used to track short- and long-term habitat usage. Transactions of the Kansas Academy of Science. [DOI](https://doi.org/10.1660/062.126.0114)
 
 ## 2022
 
@@ -138,7 +138,7 @@ page-class: page standard-page
 
 <!-- -->
 
--   <strong>Zak Ratajczak, and Laura M. Ladwig</strong> · Will climate change push grasslands past critical thresholds? Grasslands and Climate Change. [DOI](https://doi.org/10.1017/9781108163941.008)
+-   <strong>Zak Ratajczak and Laura M. Ladwig</strong> · Will climate change push grasslands past critical thresholds? Grasslands and Climate Change. [DOI](https://doi.org/10.1017/9781108163941.008)
 
 <!-- -->
 
@@ -214,7 +214,7 @@ page-class: page standard-page
 
 ## 2012
 
--   <strong>Zak Ratajczak, and Jesse B. Nippert</strong> · Comment on "Global Resilience of Tropical Forest and Savanna to Critical Transitions". Science. [DOI](https://doi.org/10.1126/science.1219346)
+-   <strong>Zak Ratajczak and Jesse B. Nippert</strong> · Comment on "Global Resilience of Tropical Forest and Savanna to Critical Transitions". Science. [DOI](https://doi.org/10.1126/science.1219346)
 
 <!-- -->
 
