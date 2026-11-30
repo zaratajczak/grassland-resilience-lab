@@ -27,4 +27,6 @@ main:has(> #data) > .quarto-title-block{display:block;background:transparent;col
 
 .map-toolbar+.map-legend{margin:0;padding:14px 18px;border:1px solid #ccd1c8;border-top:0;background:var(--panel,#f3f3ec);border-radius:0}
 
-.map-toolbar select{font:inherit;color:inherit;background:#fff;border:1px solid #8a9b90;border-radius:5px;padding:8px;max-width:100%}
+.map-toolbar input.layer-bubble{appearance:none;flex-shrink:0;border:2px solid #315d50;border-radius:50%;background:#fff;cursor:pointer}
+.map-toolbar input.layer-bubble:checked{background:#315d50;box-shadow:inset 0 0 0 3px #fff}
+.map-toolbar input.layer-bubble:focus-visible{outline:2px solid #315d50;outline-offset:3px}
