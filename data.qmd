@@ -13,14 +13,6 @@ page-class: page standard-page
 
 This page is currently in development. Please feel free to alert us of any issues by emailing Zak at [zarata@ksu.edu](mailto:zarata@ksu.edu).
 
-```{=html}
-<div class="data-view-tabs" role="tablist" aria-label="Choose a map viewer">
-  <button type="button" id="landcover-tab" role="tab" data-map-tab="landcover" aria-controls="landcover-map" aria-selected="true">Land cover &amp; aerial imagery</button>
-  <button type="button" id="lidar-tab" role="tab" data-map-tab="lidar" aria-controls="vegetation-height" aria-selected="false" tabindex="-1">Vegetation height</button>
-</div>
-<section id="landcover-map" role="tabpanel" aria-labelledby="landcover-tab">
-```
-
 Explore grassland vegetation and watershed boundaries at Konza Prairie. The land cover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape, hover over a watershed to see its long-term fire interval (or tap for details). Toggle the layers below to compare land cover and aerial imagery (2023). Land cover appears above aerial imagery, which appears above vegetation texture. The transparency slider changes only the land-cover layer.
 
 ```{=html}
@@ -65,46 +57,5 @@ Fire-treatment information follows the [Konza research-unit key](https://keep.ko
 ## Source data
 
 [Browse the datasets and README on Dropbox](https://www.dropbox.com/scl/fo/84uj27bie8pivzmqhqx89/AD3NT47o5KUBJKfem5fWBrY?rlkey=23ctrunludfncie8yevdfc9ob&dl=0).
-
-```{=html}
-</section>
-<section id="vegetation-height" role="tabpanel" aria-labelledby="lidar-tab" hidden>
-<h2>Vegetation height through time</h2>
-<p>Explore the structure of Konza Prairie's vegetation using NEON LiDAR canopy-height maps from 2020 and 2024. Drag the divider to compare the same location in both years, or select a year to fill the map. Both years use the same height scale.</p>
-<div class="lidar-toolbar" aria-label="Canopy-height map controls">
-  <div class="lidar-modes" role="group" aria-label="Choose a comparison view">
-    <button type="button" data-lidar-mode="compare" aria-pressed="true">Compare</button>
-    <button type="button" data-lidar-mode="2020" aria-pressed="false">2020</button>
-    <button type="button" data-lidar-mode="2024" aria-pressed="false">2024</button>
-  </div>
-  <label><input id="lidar-watersheds" type="checkbox" checked> Watershed boundaries</label>
-  <label><input id="lidar-grazing" type="checkbox"> Grazing perimeters</label>
-  <button type="button" id="lidar-reset">Reset view</button>
-  <label class="lidar-swipe-control" id="lidar-swipe-control" for="lidar-swipe">Divider position <input id="lidar-swipe" type="range" min="0" max="100" value="50" step="1"><output id="lidar-swipe-value" for="lidar-swipe">50%</output></label>
-</div>
-<div class="lidar-legend" aria-label="Shared canopy-height legend">
-  <div class="lidar-legend-title"><strong>Canopy height above ground (m)</strong><span>Same scale for 2020 and 2024</span></div>
-  <div class="lidar-gradient" aria-hidden="true"></div>
-  <div class="lidar-legend-ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20+</span></div>
-  <div class="lidar-grazer-key" id="lidar-grazer-key" hidden><span><i></i>Bison</span><span><i class="cattle-line"></i>Research cattle</span></div>
-</div>
-<div class="lidar-stage" id="lidar-stage">
-  <div id="lidar-map" role="region" aria-label="Interactive comparison of canopy height in 2020 and 2024" tabindex="0"><p class="map-loading">Select this tab to load the canopy-height maps.</p></div>
-  <span class="lidar-year" id="lidar-label-2020">2020</span>
-  <span class="lidar-year" id="lidar-label-2024">2024</span>
-  <div class="lidar-divider" id="lidar-divider" aria-hidden="true"><button type="button" tabindex="-1" title="Drag to compare years"></button></div>
-</div>
-<p class="lidar-status" id="lidar-status" role="status">Loading canopy-height maps…</p>
-<p class="map-hint">Drag to pan; use + and − to zoom, or pinch on a touch screen. Drag the divider, or use the slider above with your keyboard. Hover over a watershed for its long-term fire interval; click or tap for details.</p>
-<h2>About these maps</h2>
-<p>Colors show estimated vegetation height above the ground, from the <a href="https://data.neonscience.org/data-products/DP3.30015.001" target="_blank" rel="noopener noreferrer">NEON canopy-height product</a>. The 2020 and 2024 mosaics were supplied by Zak Ratajczak. The striped background indicates areas without displayed data. Heights above 20 m share the highest color on the legend.</p>
-<p class="lidar-note">All-zero 1 km blocks along the eastern edge of the 2024 mosaic are shown as unverified coverage (striped background), pending a check of the source data. Do not interpret these gaps as vegetation loss.</p>
-<p class="lidar-note">These maps support visual comparison. Differences can reflect vegetation change and variation in data collection or processing. Download the original georeferenced GeoTIFFs for analysis.</p>
-<div class="lidar-downloads">
-  <a href="https://www.dropbox.com/scl/fo/84uj27bie8pivzmqhqx89/AC3qyW7rTHsmchtbV5MAQb8/neon_lidar_canopy_heights/neon_2020_lidar_canht.tif?rlkey=23ctrunludfncie8yevdfc9ob&amp;dl=1" target="_blank" rel="noopener noreferrer">Download 2020 CHM · GeoTIFF, ~1.5 GB</a>
-  <a href="https://www.dropbox.com/scl/fo/84uj27bie8pivzmqhqx89/AP5MwBHKGYKM5rUw0co3BSs/neon_lidar_canopy_heights/neon_2024_lidar_canht.tif?rlkey=23ctrunludfncie8yevdfc9ob&amp;dl=1" target="_blank" rel="noopener noreferrer">Download 2024 CHM · GeoTIFF, ~1.0 GB</a>
-</div>
-</section>
-```
 
 </div>
