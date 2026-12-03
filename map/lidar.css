@@ -1,0 +1,46 @@
+/* The height viewer is separate from the existing land-cover controls. */
+#data [hidden]{display:none!important}
+.data-view-tabs{display:flex;gap:8px;border-bottom:1px solid var(--tone-line,#d1d9ce);margin:28px 0 24px;padding:0 0 8px}
+.data-view-tabs button{border:1px solid #bdcdbf;border-radius:6px;background:transparent;color:#244b3e;padding:12px 18px;font:600 1rem/1.4 system-ui,sans-serif;cursor:pointer}
+.data-view-tabs button[aria-selected=true]{background:#173e34;border-color:#173e34;color:#fff}
+.data-view-tabs button:hover{box-shadow:inset 0 0 0 1px #315d50}
+.data-view-tabs button:focus-visible,.lidar-toolbar :focus-visible{outline:3px solid #ad752c;outline-offset:3px}
+#vegetation-height h2{margin:0 0 14px}
+.lidar-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:var(--tone-panel,#edf1e8);border:1px solid #ccd1c8;border-radius:10px 10px 0 0;padding:16px;margin-top:26px}
+.lidar-toolbar label{display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer}
+.lidar-toolbar input[type=checkbox]{width:17px;height:17px;accent-color:#315d50}
+.lidar-toolbar button{font:500 .9rem/1.4 system-ui,sans-serif;cursor:pointer;padding:9px 12px;border:1px solid #8b9d91;border-radius:5px;background:#fff;color:#233b32}
+.lidar-modes{display:flex;gap:4px}
+.lidar-modes button[aria-pressed=true]{background:#315d50;color:white;border-color:#315d50}
+.lidar-toolbar .lidar-swipe-control{flex:1 1 100%;display:flex;gap:12px;align-items:center}
+.lidar-swipe-control input{flex:1;min-width:100px;max-width:320px;accent-color:#315d50}
+.lidar-swipe-control output{font-variant-numeric:tabular-nums;min-width:40px}
+.lidar-legend{padding:15px 18px 17px;border:1px solid #ccd1c8;border-top:0;background:#f5f6ef;font-size:.9rem}
+.lidar-legend-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;margin-bottom:9px}
+.lidar-legend-title span{font-size:.85rem;color:#52645a}
+.lidar-gradient{height:16px;border:1px solid #b9c6b3;background:linear-gradient(to right,#f1efda 0%,#d8e7b6 5%,#94c996 15%,#368d88 30%,#244e70 50%,#322347 100%)}
+.lidar-legend-ticks{display:flex;justify-content:space-between;font-size:.82rem;margin-top:4px}
+.lidar-grazer-key{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:.85rem}
+.lidar-grazer-key span{display:flex;align-items:center;gap:7px}
+.lidar-grazer-key i{display:inline-block;width:25px;border-top:3px solid #8d238b}
+.lidar-grazer-key .cattle-line{border-top:3px dashed #1459bd}
+.lidar-stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #aab4ab;border-top:0}
+#lidar-map{height:620px;width:100%;font-family:Arial,sans-serif;background:repeating-linear-gradient(135deg,#e9ece5 0,#e9ece5 9px,#e3e7df 9px,#e3e7df 18px)}
+#lidar-map img{max-width:none!important;max-height:none!important;border-radius:0;box-shadow:none}
+#lidar-map .leaflet-tooltip{white-space:normal;width:250px;max-width:250px;line-height:1.5;font-size:13px}
+#lidar-map .leaflet-popup-content p{font-size:12px;margin:8px 0 0}
+#lidar-map .leaflet-control a{color:#222}
+#lidar-map .leaflet-control-attribution{font-size:10px;line-height:1.5}
+.lidar-year{position:absolute;top:12px;z-index:600;border:1px solid #b9c8bb;border-radius:5px;background:rgba(255,255,255,.95);color:#173e34;padding:6px 12px;font:700 17px/1.3 system-ui,sans-serif;pointer-events:none;box-shadow:0 1px 4px #0002}
+#lidar-label-2020{left:57px}
+#lidar-label-2024{right:12px}
+.lidar-divider{position:absolute;left:50%;top:0;bottom:0;z-index:650;width:3px;transform:translateX(-50%);background:#fff;box-shadow:0 0 3px #173e34;pointer-events:none}
+.lidar-divider button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:66px;border:2px solid white;border-radius:9px;background:#173e34;box-shadow:0 2px 7px #0004;cursor:ew-resize;pointer-events:auto;touch-action:none}
+.lidar-divider button::before,.lidar-divider button::after{content:"";position:absolute;top:20px;bottom:20px;width:3px;border-radius:2px;background:#fff}
+.lidar-divider button::before{left:15px}.lidar-divider button::after{right:15px}
+.lidar-status{font-size:.9rem;padding:10px 0;color:#52645a}
+.lidar-downloads{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.lidar-downloads a{display:inline-block;border:1px solid #8b9d91;border-radius:6px;padding:12px 16px;background:#edf1e8;color:#173e34;text-decoration:none;font-weight:600}
+.lidar-downloads a:hover{text-decoration:underline;background:#e1e9db}
+.lidar-note{font-size:.9rem;color:#52645a}
+@media(max-width:650px){.data-view-tabs{gap:6px}.data-view-tabs button{flex:1;padding:10px 8px;font-size:.9rem}.lidar-toolbar{gap:12px;padding:14px}.lidar-toolbar label{font-size:.85rem}#lidar-map{height:500px}.lidar-downloads{display:grid}.lidar-legend{padding:14px}.lidar-year{font-size:15px}.lidar-swipe-control input{max-width:none}}
