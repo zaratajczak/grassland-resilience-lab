@@ -7,14 +7,27 @@
     element.replaceChildren();
     const data = window.KONZA_DATA;
     map = L.map(element, {scrollWheelZoom:false, minZoom:12, maxZoom:19, attributionControl:true});
-    map.createPane('vegetationTexture').style.zIndex = 200;
+    map.createPane('vegetationTexture').style.zIndex = 275;
     map.createPane('aerialImagery').style.zIndex = 250;
     map.createPane('landCover').style.zIndex = 300;
+    map.createPane('canopyHeight').style.zIndex = 350;
     map.createPane('watershedOutlines').style.zIndex = 400;
     const assets = window.KONZA_ASSETS || {hillshade:'map/hillshade.webp', landcover:'map/landcover.png'};
     const aerial = L.imageOverlay(assets.aerial || 'map/naip-2023.webp', data.bounds, {pane:'aerialImagery', attribution:'USDA NAIP aerial imagery (2023); mosaic supplied by Zak Ratajczak'});
-    const hillshade = L.imageOverlay(assets.hillshade, data.bounds, {pane:'vegetationTexture', attribution:'LiDAR canopy hillshade: supplied veg_vis layer'}).addTo(map);
-    const landcover = L.imageOverlay(assets.landcover, data.bounds, {pane:'landCover', opacity:0.75, className:'categorical-raster', attribution:'Land cover: Noble & Ratajczak (2025)'}).addTo(map);
+    const hillshade = L.imageOverlay(assets.hillshade, data.bounds, {pane:'vegetationTexture', attribution:'LiDAR canopy hillshade: supplied veg_vis layer'});
+    const landcover = L.imageOverlay(assets.landcover, data.bounds, {pane:'landCover', opacity:0.70, className:'categorical-raster', attribution:'Land cover: Noble & Ratajczak (2025)'});
+    // Keep texture and classification together; 30% transparency reveals the texture.
+    const landcoverWithTexture = L.layerGroup([hillshade, landcover]).addTo(map);
+    // Split at the center row in projected coordinates; no image resampling.
+    const southWest = L.latLng(data.bounds[0]), northEast = L.latLng(data.bounds[1]);
+    const middleY = (L.CRS.EPSG3857.project(southWest).y + L.CRS.EPSG3857.project(northEast).y) / 2;
+    const middleLat = L.CRS.EPSG3857.unproject(L.point(0, middleY)).lat;
+    const canopyOptions = {pane:'canopyHeight', className:'native-canopy-raster', alt:'NEON canopy height, 2024', attribution:'NEON canopy height (2024); supplied mosaic, coverage provisional'};
+    const canopyImages = [
+      L.imageOverlay(assets.canopyNorth || 'map/lidar/chm-2024-native-north.webp', [[middleLat, southWest.lng], data.bounds[1]], canopyOptions),
+      L.imageOverlay(assets.canopySouth || 'map/lidar/chm-2024-native-south.webp', [data.bounds[0], [middleLat, northEast.lng]], canopyOptions)
+    ];
+    const canopy = L.layerGroup(canopyImages);
     const watersheds = L.geoJSON(data.watersheds, {
       pane:'watershedOutlines',
       style:{color:'#212829',weight:1,opacity:0.95,fillColor:'#ffffff',fillOpacity:0},
@@ -42,15 +55,17 @@
     map.options.maxBoundsViscosity = 0.8;
     reset();
     L.control.scale({imperial:false,position:'bottomleft',maxWidth:130}).addTo(map);
-    [['grazing',grazing],['watersheds',watersheds],['landcover',landcover],['aerial',aerial],['hillshade',hillshade]].forEach(([id,layer])=>{
-      document.getElementById('map-'+id).addEventListener('change',e=>e.target.checked?layer.addTo(map):map.removeLayer(layer));
-    });
-    document.getElementById('map-transparency').addEventListener('input',e=>{
-      landcover.setOpacity(1-Number(e.target.value)/100);
-      document.getElementById('map-transparency-value').value = e.target.value+'%';
+    [['landcover',landcoverWithTexture],['aerial',aerial],['canopy',canopy]].forEach(([id,layer])=>{
+      // Match controls to the visible layers if a browser restores old form values.
+      document.getElementById('map-'+id).checked = map.hasLayer(layer);
+      if (id === 'canopy') document.getElementById('canopy-legend').hidden = !map.hasLayer(layer);
+      document.getElementById('map-'+id).addEventListener('change',e=>{
+        e.target.checked ? layer.addTo(map) : map.removeLayer(layer);
+        if (id === 'canopy') document.getElementById('canopy-legend').hidden = !e.target.checked;
+      });
     });
     document.getElementById('map-reset').addEventListener('click',reset);
-    [hillshade,aerial,landcover].forEach(layer=>layer.on('error',()=>{
+    [hillshade,aerial,landcover,...canopyImages].forEach(layer=>layer.on('error',()=>{
       document.querySelector('.map-hint').textContent='A map image could not load. Please reload this page.';
     }));
     window.addEventListener('resize',()=>map.invalidateSize());
