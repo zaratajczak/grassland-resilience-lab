@@ -13,16 +13,13 @@ page-class: page standard-page
 
 This page is currently in development. Please feel free to alert us of any issues by emailing Zak at [zarata@ksu.edu](mailto:zarata@ksu.edu).
 
-Explore grassland vegetation and watershed boundaries at Konza Prairie. The land cover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape, hover over a watershed to see its long-term fire interval (or tap for details). Toggle the layers below to compare land cover and aerial imagery (2023). Land cover appears above aerial imagery, which appears above vegetation texture. The transparency slider changes only the land-cover layer.
+Explore grassland vegetation and watershed boundaries at Konza Prairie. The land cover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape, hover over a watershed to see its long-term fire interval (or tap for details). The map opens with land cover and vegetation texture shown together. Watershed boundaries and grazing perimeters remain visible. Select NAIP aerial imagery (2023) and turn off land cover to view the photograph, or select LiDAR canopy height (2024) to show height above the other image layers.
 
 ```{=html}
 <div class="map-toolbar" aria-label="Map display controls">
-  <label><input id="map-watersheds" type="checkbox" checked> Watershed boundaries</label>
-  <label><input id="map-grazing" type="checkbox" checked> Grazing perimeters</label>
-  <label><input id="map-landcover" type="checkbox" checked> Land cover (2020)</label>
+  <label><input id="map-landcover" class="layer-bubble" type="checkbox" checked> Land cover + vegetation texture (2020)</label>
   <label><input id="map-aerial" class="layer-bubble" type="checkbox"> NAIP aerial imagery (2023)</label>
-  <label><input id="map-hillshade" type="checkbox" checked> Vegetation texture</label>
-  <label class="map-opacity" for="map-transparency">Land-cover transparency <output id="map-transparency-value" for="map-transparency">25%</output><input id="map-transparency" type="range" min="0" max="100" value="25" step="5"></label>
+  <label><input id="map-canopy" class="layer-bubble" type="checkbox"> LiDAR canopy height (2024)</label>
   <button type="button" id="map-reset">Reset view</button>
 </div>
 <div class="map-legend" aria-label="Land-cover legend">
@@ -36,11 +33,18 @@ Explore grassland vegetation and watershed boundaries at Konza Prairie. The land
   <span><i style="background:#e58b32"></i>Junipers / evergreen trees</span>
   <span><i style="background:#f2cbd8"></i>Other</span>
 </div>
+<div id="canopy-legend" class="canopy-legend" hidden aria-label="LiDAR canopy-height legend">
+  <strong>LiDAR canopy height · 2024 · metres</strong>
+  <div class="canopy-scale"><div class="canopy-gradient"></div><div class="canopy-ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5+</span></div></div>
+  <p>Yellow represents heights of 5 m and above. Gaps in verified coverage reveal the layers beneath; they do not indicate zero vegetation height.</p>
+</div>
 <div id="konza-map" role="region" aria-label="Interactive map of Konza Prairie land cover and watersheds" tabindex="0"><p class="map-loading">Loading map…</p></div>
 <p class="map-hint">Drag to pan; use + and − to zoom, or pinch on a touch screen. Scroll-wheel zoom is off so you can scroll the page comfortably.</p>
 ```
 
 ## About these layers
+
+**LiDAR canopy height (2024).** This layer uses the supplied NEON canopy-height mosaic with 1 m source cells. The display retains approximately 1 m ground resolution, uses nearest-neighbor reprojection without averaging heights, and is saved losslessly. Individual cells remain visible when zoomed in. The viridis color scale shows height from 0 to 5 metres, progressing from dark purple for short vegetation to bright yellow for tall vegetation. Heights of 5 m and above share the same yellow color. Some complete 1 km blocks contain only zeros; their coverage is unverified, so they are left transparent in this display. Other zero-height pixels are retained. The original TIFF is unchanged.
 
 **Watershed boundaries.** Outlines come from the GIS032 watershed dataset. Hover to see the watershed name and long-term fire interval; click or tap for grazing information and treatment notes. Intervals describe the treatment designation in GIS032, not a measured average or a verified current burn schedule. Seasonal-burn treatments are labeled by season; areas without an assigned interval say “Not specified.”
 
@@ -50,9 +54,9 @@ Fire-treatment information follows the [Konza research-unit key](https://keep.ko
 
 **Land cover.** The 2020, 2 m classification is from Noble and Ratajczak (2025), *Remote Sensing*. The original classes are herbaceous vegetation, deciduous trees, evergreen trees, shrubs, and other cover. “Other” includes water, gravel roads, and buildings. [Read the publication](https://www.mdpi.com/2072-4292/17/13/2224).
 
-**Vegetation texture.** The underlying `veg_vis.tif` layer is a hillshade derived from LiDAR canopy height. It provides visual texture rather than a quantitative canopy-height scale.
+**Vegetation texture.** The underlying `veg_vis.tif` layer is a hillshade derived from LiDAR canopy height. It is linked to the land-cover layer, which has a fixed transparency of 30% to reveal this texture. The texture is not a quantitative canopy-height scale.
 
-**Aerial imagery.** Natural-color USDA NAIP imagery from 2023, using the mosaic supplied by Zak Ratajczak. The aerial photograph and the 2020 land-cover classification show different years. Turn on “NAIP aerial imagery (2023)” above, then turn off land cover or increase its transparency to view the photograph.
+**Aerial imagery.** Natural-color USDA NAIP imagery from 2023, using the mosaic supplied by Zak Ratajczak. The aerial photograph and the 2020 land-cover classification show different years. Turn on “NAIP aerial imagery (2023)” above, then turn off “Land cover + vegetation texture (2020)” and LiDAR canopy height to view the photograph.
 
 ## Source data
 
