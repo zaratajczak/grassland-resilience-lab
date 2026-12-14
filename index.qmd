@@ -9,7 +9,7 @@ page-class: page home-page
 :::: home-hero
 
 ```{=html}
-<img src="images/home-bison-herd.jpeg" alt="Bison herd grazing on green prairie hills">
+<img src="images/home-bison-golden-hills.jpeg" alt="Bison grazing across rolling prairie hills in golden light">
 ```
 
 
