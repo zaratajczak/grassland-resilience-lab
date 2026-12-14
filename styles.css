@@ -126,3 +126,89 @@ main:has(> #research) > .quarto-title-block{display:block;background:transparent
 
 /* Compact website credits and material-specific reuse information. */
 .site-credits{max-width:850px;margin:auto;font-size:.9rem;line-height:1.6}.site-credits summary{cursor:pointer;padding:8px 0}.site-credits p{margin:12px 0}.site-credits summary:focus-visible{outline:3px solid var(--tone-accent);outline-offset:4px}
+
+/* Data topic hierarchy */
+.data-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch;margin:0 0 36px}.data-topic-card{display:flex;flex-direction:column;background:#eeeee5;overflow:hidden;color:inherit;text-decoration:none;min-width:0}.data-topic-card>img,.data-topic-card>a>img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}.data-card-copy{padding:24px 26px 28px;flex:1;display:flex;flex-direction:column;align-items:flex-start}.page .data-card-copy h2{font:normal clamp(1.5rem,2.3vw,2rem)/1.18 Georgia,serif;margin:0 0 10px;border:0;padding:0;color:inherit}.data-card-copy h2 a{color:inherit;text-decoration:none}.data-card-copy p{margin:0 0 12px;font-size:16px;line-height:1.55}.data-card-link,.story-links a{font-size:14px;font-weight:600;color:inherit;text-decoration:none;border-bottom:1px solid #9a6949;padding:6px 0}.data-card-link{margin-top:auto}.data-topic-card:hover .data-card-link,.story-links a:hover,.data-card-copy h2 a:hover{text-decoration:underline}.data-small,.data-card-copy .data-small{font-size:14px;color:#607469}.page .data-section-title{font:normal 25px/1.25 Georgia,serif;margin:28px 0 18px;border:0}.story-links{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:auto}.compact-card .data-card-copy{min-height:170px}.data-topic-card:focus-visible{outline:3px solid #b9803a;outline-offset:4px}@media(max-width:760px){.data-topic-grid{grid-template-columns:1fr;gap:18px}.data-card-copy{padding:20px}.data-topic-card>img,.data-topic-card>a>img{aspect-ratio:1.85}}
+
+
+/* Full-width data topic sections */
+.data-landing{max-width:1140px;margin:auto}.data-landing .page-intro{margin-bottom:36px}.data-landing .page-intro p{max-width:760px}.data-band{margin:0 0 54px;padding-top:24px;border-top:1px solid var(--tone-line,#d1d9ce)}.data-band-header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}.data-landing .data-band-header h2{font:normal 32px/1.2 Georgia,serif;margin:0;padding:0;border:0}.data-band-header p{margin:6px 0 0;max-width:720px;font-size:16px}.data-landing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}.data-entry{display:flex;flex-direction:column;min-width:0;background:var(--tone-panel,#edf1e8);text-decoration:none;color:inherit;overflow:hidden}.data-entry img{display:block;width:100%;aspect-ratio:1.72;object-fit:cover;background:#fff}.data-entry img.contain{object-fit:contain}.data-entry-body{display:flex;flex-direction:column;padding:18px 18px 20px;flex:1}.data-landing .data-entry h3{font:normal 21px/1.2 Georgia,serif;margin:0 0 8px;color:var(--tone-ink,#173e34)}.data-entry p{font-size:15px;line-height:1.5;margin:0 0 10px}.data-entry .paper{font-size:13px;color:var(--tone-muted,#52645a)}.data-entry .status{margin-top:auto;font-size:13px;color:var(--tone-muted,#52645a)}.data-entry[href] .status{font-weight:600;color:var(--tone-link,#245769);text-decoration:underline;text-underline-offset:3px}.data-entry[href]:hover h3{text-decoration:underline}.data-entry[href]:focus-visible{outline:3px solid var(--tone-accent,#946027);outline-offset:4px}.data-landing .background-links{margin:22px 0 0;font-size:15px}.data-landing .background-links a{margin-right:20px}.data-feature{display:grid;grid-template-columns:1.1fr 1fr;background:var(--tone-panel,#edf1e8);color:inherit;text-decoration:none;margin-bottom:24px;overflow:hidden}.data-feature img{width:100%;height:100%;min-height:250px;max-height:330px;object-fit:cover;background:white}.data-feature img.contain{object-fit:contain}.data-feature .data-entry-body{padding:26px 30px;justify-content:center}.data-landing .data-feature h3{font:normal 29px/1.15 Georgia,serif;margin:0 0 10px}.data-feature .status{margin-top:8px;font-size:14px;text-decoration:underline}.data-feature:hover h3{text-decoration:underline}.data-landing .secondary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}.secondary-grid .data-entry{background:transparent;border-top:1px solid var(--tone-line,#d1d9ce)}.secondary-grid .data-entry-body{padding:14px 0}.secondary-grid .data-entry img{aspect-ratio:2.5}.secondary-grid .data-entry h3{font-size:20px}.data-landing .data-small{margin-top:25px}.data-landing .future-note{font-size:13px;color:var(--tone-muted,#52645a);margin:8px 0 16px}.data-landing .band-link{font-size:14px;white-space:nowrap}.data-landing .topic-jump{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:24px;font-size:15px}
+@media(max-width:1120px){.data-landing-grid,.data-landing .secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.data-feature{grid-template-columns:1fr}.data-feature img{max-height:230px;min-height:0;aspect-ratio:1.8}.data-feature .data-entry-body{padding:20px}.data-landing .data-band-header h2{font-size:28px}}@media(max-width:520px){.data-landing-grid,.data-landing .secondary-grid{grid-template-columns:1fr}.data-landing-grid{gap:16px}.data-band{margin-bottom:36px}.data-landing .data-entry img{aspect-ratio:1.9}}
+
+/* Placeholder for future data modules */
+.data-entry.coming-soon{display:grid;place-items:center;min-height:220px;background:transparent;border:1px solid var(--tone-line,#d1d9ce);color:var(--tone-muted,#52645a);padding:24px;text-align:center;font-size:16px}.data-entry.coming-soon p{margin:0;font-size:inherit}
+
+/* Publications use the body face for year labels and regular-weight citations. */
+#publications h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 600 1.375rem/1.3 system-ui, sans-serif;
+  margin: 2rem 0 1rem;
+}
+#publications h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--tone-line);
+}
+#publications ul { list-style: none; padding: 0; }
+#publications li { margin-bottom: 1.25rem; overflow-wrap: anywhere; }
+#publications sup {
+  color: var(--tone-ink);
+  font-size: .85em;
+  line-height: 0;
+  margin-right: .1em;
+}
+main:has(> #publications) > .quarto-title-block {
+  display: block;
+  max-width: 850px;
+  background: transparent;
+  padding: 0;
+  margin: 0 auto;
+}
+main:has(> #publications) .title { font-size: clamp(2.2rem, 4vw, 4.2rem); }
+
+
+/* Compact Georgia — selected December 13, 2026. Keep original body text and colors. */
+:root{--site-heading:Georgia,"Times New Roman",serif;--site-h1:2rem;--site-h2:1.5rem;--site-h3:1.1875rem;--site-h4:1.0625rem}
+/* Use size and spacing, rather than oversized type, for a clear hierarchy. */
+html body :is(h1,h2,h3,h4){font-family:var(--site-heading);font-weight:600;letter-spacing:normal;line-height:1.3}
+html body :is(h1,.page h1,.detail h1,main .quarto-title-block .title,main:has(> #publications) .title){font-size:var(--site-h1);line-height:1.2}
+html body :is(h2,.page h2,.topic-panel h2,.standard-page h2,.home-context h2,.data-landing .data-band-header h2,.page .data-section-title){font-size:var(--site-h2);line-height:1.3}
+html body :is(h3,.page h3,.data-landing .data-entry h3,.data-landing .data-feature h3,.data-landing .secondary-grid .data-entry h3,.page .data-card-copy h2){font-size:var(--site-h3);line-height:1.35}
+html body :is(h4,.detail h4,.reading h4){font-size:var(--site-h4);line-height:1.4}
+html body :is(.topic-panel h2,.page .data-card-copy h2,.data-landing .data-band-header h2,.data-landing .data-entry h3){font-family:var(--site-heading);font-weight:600;letter-spacing:normal}
+html body .sidebar .brand{font:600 1.375rem/1.25 var(--site-heading);letter-spacing:normal}
+html body .carousel-slide .slide-caption strong,html body .topics strong{font:600 var(--site-h3)/1.35 var(--site-heading)}
+/* Preserve the explicitly chosen understated publication-year labels. */
+html body #publications h2{font:600 1.25rem/1.3 system-ui,sans-serif}
+/* Homepage hero is still a title but no longer dramatically oversized. */
+html body .home-hero .hero-title h1{font-size:var(--site-h1);line-height:1.2}
+@media(max-width:700px){:root{--site-h1:1.75rem;--site-h2:1.375rem;--site-h3:1.125rem}html body .sidebar .brand{font-size:1.25rem}}
+
+/* Mapping uses the Quarto-generated title. */
+main:has(> #data-mapping) > .quarto-title-block{display:block;background:transparent;color:inherit;max-width:850px;margin:0 auto 12px;padding:0}
+
+
+/* Medium Georgia — intermediate scale, with a uniform research detail heading level. */
+:root{--site-h1:2.625rem;--site-h2:1.75rem;--site-h3:1.3125rem;--site-h4:1.1875rem}
+html body .sidebar .brand{font-size:1.625rem}
+/* Research subpages: a single title, then consistent section heading typography. */
+html body .page.detail :is(h2,h3,h4,.subsection-label,.gallery-label){font-family:var(--site-heading);font-size:var(--site-h2);font-weight:600;line-height:1.3;letter-spacing:normal;text-transform:none;color:inherit}
+html body .page.detail .gallery-label{margin:0;padding:14px 20px 10px}
+@media(max-width:700px){:root{--site-h1:2.125rem;--site-h2:1.5625rem;--site-h3:1.25rem;--site-h4:1.125rem}html body .sidebar .brand{font-size:1.375rem}}
+
+/* Data landing: all topic thumbnails fill their cards edge to edge. */
+.data-landing .data-entry img,.data-landing .data-entry img.contain{display:block;width:100%;object-fit:cover;object-position:center;background:none}
+
+/* Quarto moves the first heading out of the page body at render time. */
+main:has(> :is(#data,#people,#outreach,#opportunities)) > .quarto-title-block {
+  display: block;
+  background: transparent;
+  color: inherit;
+  max-width: 850px;
+  padding: 0;
+  margin: 0 auto 20px;
+}
+main:has(> #data) > .quarto-title-block { max-width: 1140px; }
+.data-landing .mapping-only { display: block; }

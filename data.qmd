@@ -1,65 +1,14 @@
 ---
 title: "Data"
-map-page: true
 page-id: data
-page-class: page standard-page
+page-class: page overview
 ---
 
-<div>
-
 ```{=html}
-<h1>Data</h1>
+<div class="data-landing"><div class="page-intro"><h1>Data</h1><p>Explore vegetation, aerial imagery and experimental treatments at Konza Prairie.</p></div><div class="topic-jump"><a href="#mapping">Mapping</a><a href="#vegetation">Long-term vegetation change</a></div><section class="data-band" id="mapping"><div class="data-band-header"><div><h2>Mapping</h2><p>Spatial data, maps and imagery of Konza Prairie.</p></div></div><div class="data-landing-grid mapping-only"><a class="data-entry data-feature" href="data-mapping.html"><img alt="Land cover and LiDAR canopy hillshade around watershed 20B" src="images/data-topic-mapping.jpg"/><div class="data-entry-body"><h3>Land cover and experimental treatments</h3><p class="paper">Noble &amp; Ratajczak (2025)</p><p>Explore the 2020 vegetation map, watersheds, fire histories and grazing boundaries.</p><span class="status">Explore →</span></div></a></div></section><section class="data-band" id="vegetation">
+  <div class="data-band-header">
+    <div><h2>Long-term vegetation change</h2><p>Interactive figures from the long-term vegetation surveys at Konza Prairie are coming soon.</p></div>
+  </div>
+</section>
+</div>
 ```
-
-This page is currently in development. Please feel free to alert us of any issues by emailing Zak at [zarata@ksu.edu](mailto:zarata@ksu.edu).
-
-Explore grassland vegetation and watershed boundaries at Konza Prairie. The land cover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape, hover over a watershed to see its long-term fire interval (or tap for details). The map opens with land cover and vegetation texture shown together. Watershed boundaries and grazing perimeters remain visible. Select NAIP aerial imagery (2023) and turn off land cover to view the photograph, or select LiDAR canopy height (2024) to show height above the other image layers.
-
-```{=html}
-<div class="map-toolbar" aria-label="Map display controls">
-  <label><input id="map-landcover" class="layer-bubble" type="checkbox" checked> Land cover + vegetation texture (2020)</label>
-  <label><input id="map-aerial" class="layer-bubble" type="checkbox"> NAIP aerial imagery (2023)</label>
-  <label><input id="map-canopy" class="layer-bubble" type="checkbox"> LiDAR canopy height (2024)</label>
-  <button type="button" id="map-reset">Reset view</button>
-</div>
-<div class="map-legend" aria-label="Land-cover legend">
-  <strong>Grazing areas</strong>
-  <span><i class="grazer-line bison-line"></i>Bison</span>
-  <span><i class="grazer-line cattle-line"></i>Research cattle</span>
-  <strong>Land cover · 2020</strong>
-  <span><i style="background:#329b99"></i>Grassland / herbaceous</span>
-  <span><i style="background:#ffffff"></i>Shrubs</span>
-  <span><i style="background:#414548"></i>Deciduous trees</span>
-  <span><i style="background:#e58b32"></i>Junipers / evergreen trees</span>
-  <span><i style="background:#f2cbd8"></i>Other</span>
-</div>
-<div id="canopy-legend" class="canopy-legend" hidden aria-label="LiDAR canopy-height legend">
-  <strong>LiDAR canopy height · 2024 · metres</strong>
-  <div class="canopy-scale"><div class="canopy-gradient"></div><div class="canopy-ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5+</span></div></div>
-  <p>Yellow represents heights of 5 m and above. Gaps in verified coverage reveal the layers beneath; they do not indicate zero vegetation height.</p>
-</div>
-<div id="konza-map" role="region" aria-label="Interactive map of Konza Prairie land cover and watersheds" tabindex="0"><p class="map-loading">Loading map…</p></div>
-<p class="map-hint">Drag to pan; use + and − to zoom, or pinch on a touch screen. Scroll-wheel zoom is off so you can scroll the page comfortably.</p>
-```
-
-## About these layers
-
-**LiDAR canopy height (2024).** This layer uses the supplied NEON canopy-height mosaic with 1 m source cells. The display retains approximately 1 m ground resolution, uses nearest-neighbor reprojection without averaging heights, and is saved losslessly. Individual cells remain visible when zoomed in. The viridis color scale shows height from 0 to 5 metres, progressing from dark purple for short vegetation to bright yellow for tall vegetation. Heights of 5 m and above share the same yellow color. Some complete 1 km blocks contain only zeros; their coverage is unverified, so they are left transparent in this display. Other zero-height pixels are retained. The original TIFF is unchanged.
-
-**Watershed boundaries.** Outlines come from the GIS032 watershed dataset. Hover to see the watershed name and long-term fire interval; click or tap for grazing information and treatment notes. Intervals describe the treatment designation in GIS032, not a measured average or a verified current burn schedule. Seasonal-burn treatments are labeled by season; areas without an assigned interval say “Not specified.”
-
-**Grazing perimeters.** Areas within the solid purple perimeter are grazed by bison; areas within the dashed blue perimeters are grazed by cattle.
-
-Fire-treatment information follows the [Konza research-unit key](https://keep.konza.k-state.edu/handbookdocuments/Map%20of%20Konza%20Research%20Units.pdf). Treatment histories can change; consult the [Konza burn history](https://lter.konza.ksu.edu/research/burn-history.html) for dated records.
-
-**Land cover.** The 2020, 2 m classification is from Noble and Ratajczak (2025), *Remote Sensing*. The original classes are herbaceous vegetation, deciduous trees, evergreen trees, shrubs, and other cover. “Other” includes water, gravel roads, and buildings. [Read the publication](https://www.mdpi.com/2072-4292/17/13/2224).
-
-**Vegetation texture.** The underlying `veg_vis.tif` layer is a hillshade derived from LiDAR canopy height. It is linked to the land-cover layer, which has a fixed transparency of 30% to reveal this texture. The texture is not a quantitative canopy-height scale.
-
-**Aerial imagery.** Natural-color USDA NAIP imagery from 2023, using the mosaic supplied by Zak Ratajczak. The aerial photograph and the 2020 land-cover classification show different years. Turn on “NAIP aerial imagery (2023)” above, then turn off “Land cover + vegetation texture (2020)” and LiDAR canopy height to view the photograph.
-
-## Source data
-
-[Browse the datasets and README on Dropbox](https://www.dropbox.com/scl/fo/84uj27bie8pivzmqhqx89/AD3NT47o5KUBJKfem5fWBrY?rlkey=23ctrunludfncie8yevdfc9ob&dl=0).
-
-</div>

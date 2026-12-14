@@ -31,7 +31,23 @@ main:has(> #data) > .quarto-title-block{display:block;background:transparent;col
 .map-toolbar input.layer-bubble:checked{background:#315d50;box-shadow:inset 0 0 0 3px #fff}
 .map-toolbar input.layer-bubble:focus-visible{outline:2px solid #315d50;outline-offset:3px}
 
-.preview-notice{padding:12px 16px;border-left:4px solid #315d50;background:#edf2eb;font-size:.9rem}
+.map-export{margin:12px 0 0;padding:12px 16px;border:1px solid #ccd1c8;border-radius:6px;background:#f5f5f0;color:#233b32}.map-export summary{cursor:pointer;font-weight:600}.map-export-fields{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:12px}.map-export-fields label{flex:1 1 180px;display:flex;flex-direction:column;gap:5px;font-size:.88rem}.map-export-fields input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #9da99e;border-radius:4px;background:white;color:#233b32;font:inherit}.map-export-fields button{padding:9px 15px;background:#315d50;color:white;border:1px solid #315d50;border-radius:4px;cursor:pointer;font:inherit}.map-export-fields button:disabled{opacity:.6;cursor:wait}.map-export p{font-size:.85rem;margin:8px 0 0}.map-export p:empty{display:none}
+
+/* Map figure export: visible controls and slightly larger key. */
+.map-legend{font-size:.97rem;line-height:1.45}
+.map-export{padding:0;background:#f5f5f0;overflow:hidden;border-color:#315d50}
+.map-export summary{background:#315d50;color:#fff;padding:12px 16px;font-size:1rem;list-style:none;display:flex;align-items:center;gap:9px;min-height:24px}
+.map-export summary::-webkit-details-marker{display:none}
+.map-export summary::after{content:'+';margin-left:auto;font-size:1.2em}
+.map-export[open] summary::after{content:'−'}
+.map-export summary:hover,.map-export-fields button:hover{background:#24483d}
+.map-export-fields{padding:0 16px; margin:15px 0 0}
+.map-export-fields button,#konza-map .map-export-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600}
+.map-export p{margin:10px 16px 13px}
+#konza-map .map-export-shortcut{font:600 13px/1.2 Arial,sans-serif;background:#315d50;color:white;border:2px solid white;border-radius:5px;box-shadow:0 1px 5px #0005;padding:10px 12px;cursor:pointer}
+#konza-map .map-export-shortcut:hover{background:#24483d}
+#konza-map .map-export-shortcut:focus-visible,.map-export summary:focus-visible,.map-export-fields button:focus-visible{outline:3px solid #dba35d;outline-offset:2px}
+
 .canopy-legend{padding:14px 18px;background:var(--panel,#f3f3ec);border:1px solid #ccd1c8;border-top:0;font-size:.87rem}
 .canopy-legend[hidden]{display:none}
 .canopy-scale{max-width:420px;margin-top:10px}
@@ -39,6 +55,6 @@ main:has(> #data) > .quarto-title-block{display:block;background:transparent;col
 .canopy-ticks{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;margin-top:3px}
 .canopy-legend p{margin:8px 0 0;font-size:.82rem;line-height:1.5}
 
-main:has(> #data) > .quarto-title-block{position:static}
+main:has(> #data-mapping) > .quarto-title-block{position:static}
 
 #konza-map .native-canopy-raster{image-rendering:pixelated}
