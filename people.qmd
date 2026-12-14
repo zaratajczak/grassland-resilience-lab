@@ -17,18 +17,6 @@ page-class: page standard-page
 
 :::::::::::::: carousel-window
 ::::::::::::: carousel-track
-:::: {.carousel-slide people-photo="1"}
-
-```{=html}
-<img src="images/original-figure-1.svg" alt="The lab gathered outdoors, circa 2024" class="people-photo">
-```
-
-
-::: slide-caption
-Most of the lab, circa 2024. Left to right: Chase Glasscock, Abby Schmidt, Luke Carney, Kalea Nippert-Churchman, Klara Stevermer, Emma Greenlee, Sidney Noble, Brynn Noble, and Zak Ratajczak. Sorry we missed you in this one, Bess Bookout!
-:::
-::::
-
 :::: {.carousel-slide people-photo="2"}
 
 ```{=html}
@@ -40,6 +28,18 @@ Most of the lab, circa 2024. Left to right: Chase Glasscock, Abby Schmidt, Luke 
 A few of us visiting the NEON AOP aircraft. We make extensive use of the lidar data it collects. We do not, however, fly the plane---that would be ill-advised!
 
 Left to right: Klara Stevermer, Abby Schmidt, Luke Carney, Chase Glasscock, Kalea Nippert-Churchman, Bess Bookout, and Zak Ratajczak.
+:::
+::::
+
+:::: {.carousel-slide people-photo="1"}
+
+```{=html}
+<img src="images/original-figure-1.svg" alt="The lab gathered outdoors, circa 2024" class="people-photo">
+```
+
+
+::: slide-caption
+Most of the lab, circa 2024. Left to right: Chase Glasscock, Abby Schmidt, Luke Carney, Kalea Nippert-Churchman, Klara Stevermer, Emma Greenlee, Sidney Noble, Brynn Noble, and Zak Ratajczak. Sorry we missed you in this one, Bess Bookout!
 :::
 ::::
 
