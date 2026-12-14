@@ -9,6 +9,7 @@ project:
   - styles.css
   - gallery.js
   - map/
+  - data-modules/
 website:
   title: Grassland Resilience Lab
   site-url: https://resil-lab.com

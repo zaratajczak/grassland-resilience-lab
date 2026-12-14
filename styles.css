@@ -202,7 +202,7 @@ html body .page.detail .gallery-label{margin:0;padding:14px 20px 10px}
 .data-landing .data-entry img,.data-landing .data-entry img.contain{display:block;width:100%;object-fit:cover;object-position:center;background:none}
 
 /* Quarto moves the first heading out of the page body at render time. */
-main:has(> :is(#data,#people,#outreach,#opportunities)) > .quarto-title-block {
+main:has(> :is(#data,#data-vegetation,#people,#outreach,#opportunities)) > .quarto-title-block {
   display: block;
   background: transparent;
   color: inherit;
@@ -211,4 +211,5 @@ main:has(> :is(#data,#people,#outreach,#opportunities)) > .quarto-title-block {
   margin: 0 auto 20px;
 }
 main:has(> #data) > .quarto-title-block { max-width: 1140px; }
-.data-landing .mapping-only { display: block; }
+main:has(> #data-vegetation) > .quarto-title-block { max-width: 1200px; }
+.home-hero>img[src$="home-bison-golden-hills.jpeg"],.home-hero>p>img[src$="home-bison-golden-hills.jpeg"]{object-position:center 50%}
