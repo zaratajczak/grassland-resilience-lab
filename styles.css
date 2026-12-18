@@ -213,3 +213,28 @@ main:has(> :is(#data,#data-vegetation,#people,#outreach,#opportunities)) > .quar
 main:has(> #data) > .quarto-title-block { max-width: 1140px; }
 main:has(> #data-vegetation) > .quarto-title-block { max-width: 1200px; }
 .home-hero>img[src$="home-bison-golden-hills.jpeg"],.home-hero>p>img[src$="home-bison-golden-hills.jpeg"]{object-position:center 50%}
+
+/* Keep the original Data sections and give each destination a visible button. */
+.data-landing .topic-jump {gap:12px}
+.data-landing .topic-jump a, .data-entry[href] .status,
+.data-landing .background-links a, .story-card .story-links a {
+  display:inline-flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 16px;min-height:46px;border:1px solid var(--ink);border-radius:4px;
+  background:var(--ink);color:white;font:600 1rem/1.35 system-ui,sans-serif;
+  text-decoration:none;max-width:100%;
+}
+.data-landing .topic-jump a::after {content:"↓";font-size:1.15em}
+.data-landing .background-links a, .story-card .story-links a + a {
+  background:transparent;color:var(--ink);margin-right:0
+}
+.data-landing .topic-jump a:hover, .data-entry[href]:hover .status, .story-card .story-links a:hover,
+.data-landing .background-links a:hover {background:#295b48;color:white;text-decoration:none}
+.data-landing .background-links {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.story-card .story-links {gap:10px;width:100%}
+.story-card .story-links a {width:100%}
+.data-landing a:focus-visible, .story-card a:focus-visible {outline:3px solid #ac6529;outline-offset:4px}
+@media(max-width:700px) {
+  .data-landing .topic-jump {flex-direction:column;gap:10px}
+  .data-landing .topic-jump a {width:100%}
+  .data-landing .data-band {scroll-margin-top:105px}
+}
