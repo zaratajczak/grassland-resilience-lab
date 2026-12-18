@@ -173,10 +173,19 @@ html body :is(header .brand,header>div>a:first-child,header>a:first-child){font-
  .fitStats span{font-size:11px}.fitStats b{font-size:15px}
  #boxReset{font-size:12px;padding:5px 6px}
 }
+</style><style>
+#study-intro{max-width:960px;line-height:1.5}
+#study-intro p{margin:0 0 .8em}
+#study-intro a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 </style></head>
 <body><header><div><a href="../../index.html" rel="noopener">Grassland Resilience Lab</a><span>Konza Prairie · Long-term vegetation change</span></div></header><nav aria-label="Data subpages" class="module-navigation"><a href="../../data-vegetation.html">Vegetation data</a><a aria-current="page" href="index.html">Grazing time series</a><a href="plants.html">Plant responses</a></nav>
 <main><div class="kicker" id="place"></div><h1>Grazing and plant diversity</h1>
-<p id="lead"></p><div class="viewer-links"><a href="#distributions">Compare treatments ↓</a><a href="#explore" id="goto">Explore the scatterplot ↓</a></div>
+<div id="study-intro">
+<p id="lead">The bison reintroduced at Konza Prairie have had a profound effect on the plant community, eventually increasing plant species diversity across much of the site. These changes did not happen overnight. How the community changed depended on fire, topography and other factors.</p>
+<p>Use the graphs below to explore long-term changes in plant composition in areas burned annually, every three years or every four years. Compare ungrazed areas without large grazers, areas where bison graze year-round and areas where cattle graze during the growing season.</p>
+<p>In 2011 and 2012, Konza experienced some of the most extreme heat and drought in 40 years, giving us a chance to assess the resilience of these plant communities. All the data shown here come from uplands, the higher ground found across Konza and much of the Flint Hills.</p>
+<p>To see what we found, read <a href="https://doi.org/10.1073/pnas.2210433119" target="_blank" rel="noopener noreferrer">Ratajczak et al. (2022)</a> and <a href="https://doi.org/10.1016/j.biocon.2025.111088" target="_blank" rel="noopener noreferrer">Bookout et al. (2025)</a>.</p>
+</div><div class="viewer-links"><a href="#distributions">Compare treatments ↓</a><a href="#explore" id="goto">Explore the scatterplot ↓</a></div>
 <section aria-label="Study timeline">
 <div class="timeline">
 <div id="prior"></div>
@@ -188,7 +197,7 @@ html body :is(header .brand,header>div>a:first-child,header>a:first-child){font-
 <label><input checked="" id="bands" type="checkbox"/>Show uncertainty (±2 SE)</label>
 <div class="year"><button aria-label="Previous year" id="prev">−</button><output for="slider" id="year">2020</output><button aria-label="Next year" id="next">+</button><button id="reset">Reset</button></div></div>
 <div id="charts"></div><div aria-live="polite" class="sr" id="spoken"></div>
-<p class="note">Points show annual plot means. Lines show fitted trends. The green dashed line marks the expansion of the bison range, and the gold band spans the drought. Cattle enter this comparison in 2009.</p>
+<p class="note">Points show annual plot means. Lines show fitted trends. The green dashed line marks the year the full bison range was established, and the gold band spans the drought. Cattle enter this comparison in 2009.</p>
 <details><summary>What was measured, and how were trends calculated?</summary>
 <p>Researchers recorded the plants growing in permanent 10 m² upland plots. For each species, we used its highest cover estimate that year. The leaves of different species can overlap, so summed cover can exceed 100%.</p>
 <p><strong>Dominant grass cover</strong> adds the cover of big bluestem, little bluestem, switchgrass and indiangrass. <strong>Forb cover</strong> includes all species listed as forbs in the Konza species list. <strong>Non-native species cover</strong> includes all introduced species, including introduced forbs. The cover groups can overlap.</p>
@@ -260,7 +269,7 @@ html body :is(header .brand,header>div>a:first-child,header>a:first-child){font-
 </aside>
 </div>
 <details><summary>How to interpret the scatterplot</summary>
-<p>The dominant grass cover and native species richness comparison reconstructs <a href="https://doi.org/10.1073/pnas.2210433119" rel="noopener" target="_blank">Ratajczak et al. (2022), Figure 3C</a> using the same PVC02 midpoints as the timeline. Other axis choices are exploratory. The scatterplot stays in 2020 when you change the timeline above.</p>
+<p>The starting view reconstructs <a href="https://doi.org/10.1073/pnas.2210433119" rel="noopener" target="_blank">Ratajczak et al. (2022), Figure 3C</a>, using data from 2020. The scatterplot stays in 2020 when you change the timeline above.</p>
 <p>Small symbols represent individual observations. Turn on treatment means to mark the average X and Y of the 80 plots per treatment with larger outlined symbols. A plot label gives the watershed, transect and plot number. Fire intervals refer to the assigned treatment.</p>
 <p>Select a point to see all seven measurements for that plot. <strong>All graminoids</strong> sums the annual maximum cover of each grass, sedge and rush species, including native and introduced species. The four dominant grasses are already part of this total. <strong>All woody plants</strong> sums the annual maximum cover of every species classified as woody in the Konza species list (growth form code “w”). Summed cover can exceed 100%.</p>
 <p><strong>Exponential Shannon diversity</strong> gives the effective number of species in a plot. It uses the relative cover of all species, including introduced plants. Four equally abundant species give a value of four. If one dominates, the value falls below four.</p>
@@ -5843,7 +5852,7 @@ Year,x_name,y_name,treatment,x,y,lower,upper,r2
 </script>
 <template id="events">
 1987	1987	Bison return	Thirty bison returned to part of Konza before this series began.
-1992	1992	Bison range expands	Bison gained access to the rest of the grazing area, including N1B and N4D.
+1992	1992	Bison range established	Bison gained access to the rest of the grazing area and have continued to occupy the full range ever since.
 2011	2012	Drought	Two dry years in a row. Compare the drop in native richness with the years that followed.
 </template>
 <script id="records" type="text/plain">
@@ -8628,11 +8637,6 @@ const sources=byId('sources'); sources.replaceChildren(document.createTextNode('
 [['PVC02',rows[0].pvc],['PBG01',rows[0].pbg]].forEach(([name,id],i)=>{if(i) sources.append(document.createTextNode(' and '));const a=document.createElement('a');a.href='https://portal.edirepository.org/nis/mapbrowse?packageid='+encodeURIComponent(id);a.textContent=name+' ('+id+')';a.target='_blank';a.rel='noopener noreferrer';sources.append(a);});
 const catalog=document.createElement('a');catalog.href='https://lter.konza.ksu.edu/data/data-catalog.html';catalog.target='_blank';catalog.rel='noopener noreferrer';catalog.textContent='Konza data catalog';sources.append(document.createTextNode(' · '),catalog,document.createTextNode('.'));
 if(last>2020)byId('extension').textContent='Years after 2020 extend the original study period. All curves are refitted through '+last+'.';
-function contrast(scale){
- const d=rows.filter(r=>r.scale===scale&&r.kind==='mean'&&r.metric==='richness'&&r.x===2020);
- return Math.round(100*(d.find(r=>r.group==='Bison').y/d.find(r=>r.group==='Ungrazed').y-1));
-}
-byId('lead').innerHTML='In 2020, bison-grazed uplands averaged <b>'+contrast('Plot')+'% more native plant species per 10 m² plot</b> than ungrazed uplands. How did that difference develop?';
 function symbol(i,x,y,r,c){
  if(i===0)return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
  if(i===1)return '<path d="M'+x+' '+(y-r*1.32)+'l'+r*1.2+' '+r*2.24+'h-'+r*2.4+'Z" fill="'+c+'"/>';
