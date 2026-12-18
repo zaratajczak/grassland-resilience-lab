@@ -14,9 +14,50 @@ page-class: page standard-page
 
 This page is currently in development. Please feel free to alert us of any issues by emailing Zak at [zarata@ksu.edu](mailto:zarata@ksu.edu).
 
-Explore grassland vegetation and watershed boundaries at Konza Prairie. The land cover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape, hover over a watershed to see its long-term fire interval (or tap for details). The map opens with land cover and 3D canopy structure shown together. Watershed boundaries and grazing perimeters remain visible. Select NAIP aerial imagery (2023) and turn off land cover to view the photograph, or select LiDAR canopy height (2024) to show height above the other image layers.
+Explore grassland vegetation and watershed boundaries at Konza Prairie. The land cover map below shows vegetation at Konza Prairie as of 2020 (see Noble and Ratajczak 2025 for details). Pan and zoom to see the landscape. Hover over a watershed to see its long-term fire interval (or tap for details). The map opens with land cover and 3D canopy structure shown together. Watershed boundaries and grazing perimeters remain visible. To see the 2023 aerial photograph, select NAIP aerial imagery and turn off land cover. Select LiDAR canopy height to display the 2024 height measurements on top of the other layers.
 
 ```{=html}
+<style>
+main a[href^="https://doi.org/"]{overflow-wrap:anywhere}
+.layer-help{display:flex;gap:8px 22px;flex-wrap:wrap;margin:8px 0 14px}
+.layer-help button{border:0;background:transparent;font:600 .93rem/1.5 system-ui,sans-serif;color:#214e40;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:5px 0}
+.layer-help button::before{content:"?";display:inline-grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:1.2em;height:1.2em;margin-right:6px;font-size:.95em}
+dialog.layer-note{width:min(31rem,90vw);max-height:86vh;overflow:auto;padding:clamp(18px,4vw,30px);background:#fffef9;color:#243b32;border:1px solid #bccac2;border-radius:10px;margin:auto;box-sizing:border-box}
+dialog.layer-note::backdrop{background:#102e27a8}
+dialog.layer-note h2{font-size:1.45rem;margin:0 0 14px}
+dialog.layer-note p{margin:0 0 14px;font-size:1rem;line-height:1.5}
+.layer-note form{text-align:right;margin:0}
+.layer-note button{cursor:pointer;background:#193f34;color:white;padding:8px 18px;border:none;border-radius:4px;font:600 .95rem system-ui,sans-serif}
+.layer-help button:focus-visible,.layer-note button:focus-visible{outline:3px solid #ae7132;outline-offset:3px}
+</style>
+<div class="layer-help">
+  <button type="button" aria-haspopup="dialog" aria-controls="naip-help">What is NAIP?</button>
+  <button type="button" aria-haspopup="dialog" aria-controls="lidar-help">What is LiDAR?</button>
+</div>
+<dialog class="layer-note" id="naip-help" aria-labelledby="naip-heading">
+  <h2 id="naip-heading">NAIP aerial imagery</h2>
+  <p>The U.S. Department of Agriculture’s National Agriculture Imagery Program (NAIP) photographs the landscape from airplanes during the growing season.</p>
+  <p>At Konza, look for the dark crowns of trees along streams and the open grasslands on hilltops. The photograph shows 2023, three years after the land cover map.</p>
+  <form method="dialog"><button type="submit">Close</button></form>
+</dialog>
+<dialog class="layer-note" id="lidar-help" aria-labelledby="lidar-heading">
+  <h2 id="lidar-heading">LiDAR canopy height</h2>
+  <p>LiDAR stands for light detection and ranging. A sensor on an airplane sends out laser pulses and measures how long they take to return. Comparing reflections from vegetation and the ground tells us how tall the vegetation is.</p>
+  <p>On the 2024 map, dark purple marks short vegetation. Bright yellow marks vegetation at least 5 metres tall. The shaded texture on the land cover map also comes from LiDAR.</p>
+  <form method="dialog"><button type="submit">Close</button></form>
+</dialog>
+<script>
+document.querySelectorAll('.layer-help button').forEach(button => {
+  const note = document.getElementById(button.getAttribute('aria-controls'));
+  button.addEventListener('click', () => note.showModal());
+  note.addEventListener('click', event => {
+    if (event.target !== note) return;
+    const bounds = note.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) note.close();
+  });
+});
+</script>
 <div class="map-toolbar" aria-label="Map display controls">
   <label><input id="map-landcover" class="layer-bubble" type="checkbox" checked> Land cover + 3D canopy structure (2020)</label>
   <label><input id="map-aerial" class="layer-bubble" type="checkbox"> NAIP aerial imagery (2023)</label>
@@ -66,5 +107,13 @@ Fire-treatment information follows the [Konza research-unit key](https://keep.ko
 ## Source data
 
 [Download our geospatial data and README on Dropbox](https://www.dropbox.com/scl/fo/84uj27bie8pivzmqhqx89/AD3NT47o5KUBJKfem5fWBrY?rlkey=23ctrunludfncie8yevdfc9ob&dl=0).
+
+## Where these data have been used
+
+Researchers have used the Konza land cover map to study how bison, birds and small mammals interact with woody vegetation.
+
+-   [Bison and the spread of eastern redcedar in the absence of fire](https://doi.org/10.1002/eap.70108){target="_blank" rel="noopener noreferrer"} — Noble et al. (2025), *Ecological Applications*.
+-   [Woody encroachment and grassland songbird habitat](https://doi.org/10.1002/eap.2954){target="_blank" rel="noopener noreferrer"} — Silber et al. (2024), *Ecological Applications*.
+-   [Woody encroachment and small mammal populations](https://doi.org/10.1002/ece3.72982){target="_blank" rel="noopener noreferrer"} — Hope et al. (2026), *Ecology and Evolution*.
 
 </div>
