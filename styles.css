@@ -238,3 +238,11 @@ main:has(> #data-vegetation) > .quarto-title-block { max-width: 1200px; }
   .data-landing .topic-jump a {width:100%}
   .data-landing .data-band {scroll-margin-top:105px}
 }
+
+/* Bring the dashboard return links to the front on the map and vegetation index. */
+:is(#data-vegetation,#data-mapping) a.back-link[href="data.html"]{display:inline-flex;align-items:center;margin:4px 0 20px;padding:11px 17px;min-height:44px;border-radius:7px;background:#184b3e;color:#fffef9;text-decoration:none;font:650 15px/1.3 system-ui,sans-serif}
+:is(#data-vegetation,#data-mapping) a.back-link[href="data.html"]:hover{color:#fff;background:#103329}
+#vegetation .data-band-header h2 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.data-landing .vegetation-stories .data-entry img{aspect-ratio:1.72}
+@media(min-width:961px){.data-landing .vegetation-stories{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}}
+@media(max-width:960px){.data-landing .vegetation-stories{grid-template-columns:1fr}}

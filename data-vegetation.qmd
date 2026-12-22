@@ -5,8 +5,10 @@ page-class: page overview
 ---
 
 ```{=html}
-<a class="back-link" href="data.html">← All data topics</a><div class="page-intro"><h1>Long-term vegetation change</h1><p>Explore changes in the abundance, diversity and composition of plants at Konza Prairie through interactive figures and research stories based on long-term vegetation monitoring.</p></div>
-<h2 class="data-section-title">Research stories</h2><div class="data-topic-grid">
-<article class="data-topic-card story-card"><a href="data-modules/grazing/index.html"><img src="images/data-vegetation-card.jpg" alt="Bison in flowering tallgrass prairie"></a><div class="data-card-copy"><h2><a href="data-modules/grazing/index.html">Bison grazing and plant diversity</a></h2><p class="data-small">Ratajczak et al. (2022), PNAS</p><p>Nearly three decades of plant community change in bison-grazed, cattle-grazed and ungrazed prairie.</p><div class="story-links"><a href="data-modules/grazing/index.html">Interactive time series and data →</a><a href="data-modules/grazing/plants.html">Individual plant species →</a></div></div></article>
-</div>
+<a class="back-link" href="data.html">← Data dashboard</a><div class="page-intro"><h1>Long-term vegetation change</h1><p>Explore changes in the abundance, diversity and composition of plants at Konza Prairie through interactive figures and research stories based on long-term vegetation monitoring.</p></div>
+<div class="data-landing"><div class="data-landing-grid vegetation-stories">
+<a class="data-entry" href="data-modules/grazing/index.html"><img alt="Prairie wildflowers at Konza" src="images/data-topic-bison.jpg"><div class="data-entry-body"><h3>Bison grazing and plant diversity</h3><p class="paper">Ratajczak et al. (2022) · PNAS</p><p>Compare nearly three decades of change in plant diversity and cover across three grazing treatments.</p><span class="status">Explore the time series →</span></div></a>
+<a class="data-entry" href="data-modules/grazing/plants.html"><img alt="Butterfly milkweed in bloom" src="data-modules/grazing/photos/0b47a9c7cb4fa02.jpg" title="Photo by Zak Ratajczak"><div class="data-entry-body"><h3>Which plants benefit from bison?</h3><p class="paper">Ratajczak et al. (2022) · PNAS</p><p>Meet the grasses and wildflowers that increased or decreased with bison grazing.</p><span class="status">Explore the plant guide →</span></div></a>
+<a class="data-entry" href="data-modules/plots/index.html"><img alt="Mixed circles, sorted circles and a pie chart" src="images/plot-views.svg"><div class="data-entry-body"><h3>What grows in a prairie plot?</h3><p class="paper">Konza Prairie · 2020</p><p>Choose annual fire or fire every 3–4 years and explore 60 plots under each schedule.</p><span class="status">Explore the prairie plots →</span></div></a>
+</div></div>
 ```

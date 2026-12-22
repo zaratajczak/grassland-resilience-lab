@@ -9,7 +9,7 @@ page-class: page standard-page
 
 ```{=html}
 <h1>Mapping</h1>
-<a class="back-link" href="data.html">← All data topics</a>
+<a class="back-link" href="data.html">← Data dashboard</a>
 ```
 
 This page is currently in development. Please feel free to alert us of any issues by emailing Zak at [zarata@ksu.edu](mailto:zarata@ksu.edu).
