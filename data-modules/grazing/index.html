@@ -177,8 +177,12 @@ html body :is(header .brand,header>div>a:first-child,header>a:first-child){font-
 #study-intro{max-width:960px;line-height:1.5}
 #study-intro p{margin:0 0 .8em}
 #study-intro a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-</style></head>
-<body><header><div><a href="../../index.html" rel="noopener">Grassland Resilience Lab</a><span>Konza Prairie · Long-term vegetation change</span></div></header><nav aria-label="Data subpages" class="module-navigation"><a href="../../data-vegetation.html">Vegetation data</a><a aria-current="page" href="index.html">Grazing time series</a><a href="plants.html">Plant responses</a></nav>
+</style><link rel="stylesheet" href="../stories.css"></head>
+<body><header><div><a href="../../index.html" rel="noopener">Grassland Resilience Lab</a><span>Konza Prairie · Long-term vegetation change</span></div></header><nav class="story-nav" aria-label="Vegetation stories"><a class="to-data" href="../../data.html"><span aria-hidden="true">←</span> Data dashboard</a>
+<a href="index.html" aria-current="page">Time series</a>
+<a href="plants.html">Plant guide</a>
+<a href="../plots/index.html">Prairie plots</a>
+</nav>
 <main><div class="kicker" id="place"></div><h1>Grazing and plant diversity</h1>
 <div id="study-intro">
 <p id="lead">The bison reintroduced at Konza Prairie have had a profound effect on the plant community, eventually increasing plant species diversity across much of the site. These changes did not happen overnight. How the community changed depended on fire, topography and other factors.</p>
@@ -277,13 +281,15 @@ html body :is(header .brand,header>div>a:first-child,header>a:first-child){font-
 <p>Many plots have little or no non-native cover, so straight lines may describe that variable poorly. The display clips fitted values and bands below zero. Some non-native plants are also forbs.</p>
 </details>
 </section>
-<section id="nextsteps"><h2>Want to explore more?</h2>
-<a class="research-feature species-feature" href="plants.html"><div class="feature-photos"><img alt="Bison among goldenrods" loading="lazy" src="photos/91224554a9b403e.jpg" title="Photo: Jill Haukos"/><img alt="Butterfly milkweed" loading="lazy" src="photos/0b47a9c7cb4fa02.jpg" title="Photo: Zak Ratajczak"/><img alt="Buffalobur in a wallow" loading="lazy" src="photos/a3919cd1c744156.jpg" title="Photo: Zak Ratajczak"/><img alt="Prairie coneflowers" loading="lazy" src="photos/b2e6cb5257ac83a.jpg" title="Photo: Zak Ratajczak"/></div><div class="feature-credit">Photos: Jill Haukos (bison); Zak Ratajczak (plants)</div><div class="feature-copy"><span class="feature-kicker">Explore the plants of Konza Prairie</span><h3>Which plants benefit from bison?</h3><p>Meet the grasses and wildflowers that become more abundant with bison grazing, and the plants that are less abundant.</p><span class="feature-action">Explore the plant species guide →</span></div></a><nav aria-label="Related resources" class="cards">
-<a href="../../data-mapping.html" id="dataLink" rel="noopener"><div><h3>Explore Konza Prairie</h3><p>Find these watersheds on the map and explore their vegetation and fire treatments.</p><strong>Main data page ↗</strong></div></a>
-
-<div aria-label="Download the code for analyses — coming soon" class="code-pending" id="codePending"><div><h3>Download the code for analyses</h3><p>Annotated R scripts and instructions for reproducing these figures.</p><strong>Coming soon</strong></div></div>
-</nav>
+<section class="story-end" id="nextsteps" aria-labelledby="explore-heading">
+<div class="story-heading"><h2 id="explore-heading">More vegetation stories</h2><a class="to-data" href="../../data.html"><span aria-hidden="true">←</span> Data dashboard</a></div>
+<div class="story-pair">
+<a class="story-card-link species-feature" href="plants.html"><div class="story-picture"><img alt="Bison among goldenrods" loading="lazy" src="photos/91224554a9b403e.jpg" title="Photo: Jill Haukos"/><img alt="Butterfly milkweed" loading="lazy" src="photos/0b47a9c7cb4fa02.jpg" title="Photo: Zak Ratajczak"/><img alt="Buffalobur in a wallow" loading="lazy" src="photos/a3919cd1c744156.jpg" title="Photo: Zak Ratajczak"/><img alt="Prairie coneflowers" loading="lazy" src="photos/b2e6cb5257ac83a.jpg" title="Photo: Zak Ratajczak"/><span class="story-photo-credit">Jill Haukos (bison) · Zak Ratajczak (plants)</span></div><div class="story-text"><h3>Which plants benefit from bison?</h3><p>Meet the grasses and wildflowers that increased or decreased with bison grazing.</p><span class="story-action">Explore the plant guide <span aria-hidden="true">→</span></span></div></a>
+<a class="story-card-link plot-feature" href="../plots/index.html"><div class="story-picture"><img loading="lazy" src="../../images/plot-views.svg" alt="A plot shown with mixed circles, sorted circles and a pie chart"></div><div class="story-text"><h3>What grows in a prairie plot?</h3><p>Start with one plot, then compare plant cover and species richness across three watersheds.</p><span class="story-action">Explore the prairie plots <span aria-hidden="true">→</span></span></div></a>
+</div>
+<a class="end-alt" href="../../data-mapping.html">Explore these watersheds on the map →</a>
 </section>
+
 </main>
 <script id="treatmentStats" type="text/plain">
 treatment,metric,n,q1,median,q3,low,high,fit,lwr,upr
