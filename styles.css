@@ -159,15 +159,78 @@ main:has(> #research) > .quarto-title-block{display:block;background:transparent
   line-height: 0;
   margin-right: .1em;
 }
-main:has(> #publications) > .quarto-title-block {
-  display: block;
-  max-width: 850px;
-  background: transparent;
-  padding: 0;
-  margin: 0 auto;
+/* The two cover images link to the studies. Keep the captions within the pair. */
+#publications { container-type: inline-size; }
+.pub-intro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  column-gap: clamp(20px, 4.5cqi, 44px);
+  align-items: start;
 }
-main:has(> #publications) .title { font-size: clamp(2.2rem, 4vw, 4.2rem); }
-
+.pub-intro .quarto-title-block { display: block; background: transparent; padding: 0; margin: 0; }
+.pub-intro .title { grid-column: 1; margin: 0 0 18px; letter-spacing: -.02em; }
+.pub-info { grid-column: 1; font-size: 16px; line-height: 1.5; }
+.pub-info p { position: relative; padding-left: 21px; margin: 0 0 8px; }
+#publications .pub-info sup { position: absolute; top: .85em; left: 0; font-size: 1em; color: #245140; font-weight: 600; }
+.pub-info .learn { margin: 4px 0 0; padding: 8px 0 6px; font-size: .94rem; }
+.pub-pair {
+  --cover-height: clamp(162px, 25.5cqi, 214px);
+  --cover-gap: clamp(9px, 1.6cqi, 16px);
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  width: min-content;
+}
+.pub-books { display: flex; gap: var(--cover-gap); justify-content: center; }
+.pub-books a { flex: none; display: block; box-shadow: 0 0 0 1px #173e3414, 0 4px 9px #173e3414; }
+.pub-books img {
+  display: block;
+  height: var(--cover-height);
+  width: auto;
+  max-width: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin: 0;
+}
+.pub-books a:hover, .pub-books a:focus-visible { outline: 2px solid var(--tone-accent); outline-offset: 3px; }
+.pub-pair figcaption {
+  font: 1.01rem/1.35 Georgia, serif;
+  color: #415d50;
+  text-align: center;
+  text-wrap: balance;
+  margin: 13px 0 0;
+  padding: 0;
+}
+#publications #in-press { margin-top: 1.6rem; }
+@container (max-width: 660px) {
+  .pub-intro { gap: 15px 10px; align-items: center; }
+  .pub-intro .title { margin: 0; font-size: 2.125rem !important; }
+  .pub-pair { grid-area: 1 / 2; --cover-height: 134px; --cover-gap: 9px; }
+  .pub-info { grid-column: 1 / -1; font-size: .925rem; line-height: 1.46; }
+  .pub-pair figcaption { font-size: .95rem; line-height: 1.3; margin-top: 9px; }
+  #publications #in-press { margin-top: 1.2rem; }
+}
+@container (max-width: 533px) {
+  .pub-intro { grid-template-columns: minmax(0,1fr); row-gap: 16px; }
+  .pub-pair {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    gap: clamp(12px, 4.3cqi, 20px);
+    width: auto;
+    align-items: center;
+    --cover-gap: 8px;
+    --cover-height: clamp(90px, 29.5cqi, 142px);
+  }
+  .pub-pair figcaption { font-size: clamp(.94rem, 4.25cqi, 1.08rem); text-align: left; text-wrap: pretty; margin: 0; }
+  .pub-info { grid-area: 3 / 1; }
+}
+@container (max-width: 331px) {
+  .pub-pair { display: block; --cover-height: 131px; }
+  .pub-pair figcaption { font-size: .97rem; text-align: center; text-wrap: balance; margin: 10px auto 0; }
+}
+@media print { .pub-books a { box-shadow: none; } }
 
 /* Compact Georgia — selected December 13, 2026. Keep original body text and colors. */
 :root{--site-heading:Georgia,"Times New Roman",serif;--site-h1:2rem;--site-h2:1.5rem;--site-h3:1.1875rem;--site-h4:1.0625rem}

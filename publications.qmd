@@ -6,22 +6,35 @@ page-class: page standard-page
 
 <div>
 
-# Publications {#publication-list}
-
-<sup>&#42;</sup> Graduate or undergraduate student advised in Zak Ratajczak’s lab.<br>
-<sup>&#42;&#42;</sup> Graduate student mentored by Zak through committee service or a similar role.
-
-[View Google Scholar profile](https://scholar.google.com/citations?hl=en&user=ryNzl6QAAAAJ){.learn}
+```{=html}
+<div class="pub-intro">
+<header id="title-block-header" class="quarto-title-block"><h1 id="publication-list" class="title">Publications</h1></header>
+<div class="pub-info">
+<p><sup>&#42;</sup> Graduate or undergraduate student advised in Zak Ratajczak’s lab.</p>
+<p><sup>&#42;&#42;</sup> Graduate student mentored by Zak through committee service or a similar role.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?hl=en&amp;user=ryNzl6QAAAAJ" class="learn">View Google Scholar profile</a>
+</div>
+<figure class="pub-pair">
+<div class="pub-books">
+<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3368/er.43.4.288" title="Read the study on restoring frequent fire and bison habitat. Cover photograph by Sidney Noble." aria-label="Read Noble and Ratajczak on bison habitat after the return of frequent fire, Ecological Restoration, December 2025">
+<img src="images/noble-ecological-restoration-2025.jpg" alt="Ecological Restoration, December 2025. A bison among yellow wildflowers, photographed by Sidney Noble." width="850" height="1100"></a>
+<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3375/2162-4399-46.1.2" title="Read the study comparing bison and cattle in mixed-grass prairie." aria-label="Read Noble and Ratajczak on bison and cattle in mixed-grass prairie, Natural Areas Journal, January 2026">
+<img src="images/noble-natural-areas-journal-2026.jpg" alt="Natural Areas Journal, January 2026. Two people in a prairie beneath a broad blue sky." width="246" height="330"></a>
+</div>
+<figcaption>Photos from two of Sidney’s PhD chapters were featured on these journal covers—congrats!</figcaption>
+</figure>
+</div>
+```
 
 <!-- Use &#42; for each student asterisk so Markdown never treats paired markers as emphasis. -->
 
 ## In press
 
 -   <sup>&#42;</sup>Bess Bookout, <sup>&#42;</sup>Klara Stevermer, <sup>&#42;</sup>Audrey Van Zelfden, Jill Haukos, Lydia Zeglin, and Zak Ratajczak (in press). Rewilding and rewallowing: reintroducing bison restores landscape diversity and widespread (often salty) wetlands to tallgrass prairie. Ecology.
--   Yunpeng Zhao, Scott L. Collins, Zak Ratajczak, Guozhen Du, Ning Chen, Wei Qi, Hang An, Shuaiwei Luo, and Miaojun Ma (in press). Abrupt change in alpine grasslands linked to precipitation. Ecology.
 
 ## 2026
 
+-   Yunpeng Zhao, Scott L. Collins, Zak Ratajczak, Guozhen Du, Ning Chen, Wei Qi, Hang An, Shuaiwei Luo, and Miaojun Ma (2026). Abrupt change in alpine grasslands linked to precipitation. Ecology 107(12), e70660. [DOI](https://doi.org/10.1002/ecy.70660)
 -   Ning Chen, Xiaoxue Dong, Xinwei Li, Lei Huang, Heng Huang, Changjia Li, Yanchuang Zhao, Chi Xu, Miaojun Ma, Zak Ratajczak, and Changming Zhao (2026). Inferring alternative ecosystem states with field survey data. Methods in Ecology and Evolution 17(8), 2256–2276. [DOI](https://doi.org/10.1111/2041-210X.70343)
 -   <sup>&#42;</sup>Kalea R. Nippert-Churchman, Zak Ratajczak, and <sup>&#42;</sup>Abigail C. Schmidt (2026). High-intensity fire and long-term destocking causes top kill but fails to reverse encroachment and restore biodiversity. Ecological Applications 36(7), e70341. [DOI](https://doi.org/10.1002/eap.70341)
 -   Jesse B. Nippert, Marissa A. Ahlering, Samuel D. Fuhlendorf, Chris J. Helzer, Nic A. McMillan, and Zak Ratajczak (2026). Rethinking grassland management in the Great Plains during the era of woody plant encroachment. BioScience 76(6), 554–562. [DOI](https://doi.org/10.1093/biosci/biag033)
