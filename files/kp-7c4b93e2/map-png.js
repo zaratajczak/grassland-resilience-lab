@@ -21,7 +21,7 @@
  <label hidden><input type="checkbox" id="pngEnlarge"> Enlarge for display without adding detail</label>
  <p id="pngInfo"></p>
  <label><input type="checkbox" id="pngMarks" checked> Include visible boundaries${studio?' and tracings':''}</label>
- <p>Saved on your device only. No project submission.</p>
+ <p>Images stay on your device. We count PNG download requests without sending your image, location or observer code.</p>
  <progress id="pngBar" hidden></progress>
  <p role="status" id="pngStatus"></p>
  <p id="pngLinks" hidden><a id="pngAgain">Download PNG again</a> · <a id="pngWorld">World file (.pgw)</a><br><small>For GIS, keep both files together and assign NAD83 / UTM zone 14N (EPSG:26914).</small></p>
@@ -174,6 +174,10 @@
   }catch(e){await writer.abort().catch(()=>{});throw e}
   finally{strip.width=0;data.clear()}
  }
+ $('pngAgain').addEventListener('click',()=>{
+  // Count the automatic download and explicit retries. Never block delivery.
+  fetch('https://konza-pilot-7c4b93e2.thrivingtune2.chatgpt.site/map-downloads',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+ })
  start.onclick=async()=>{
   if(job)return
   const v=view()
