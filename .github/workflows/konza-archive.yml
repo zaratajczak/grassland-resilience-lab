@@ -1,0 +1,65 @@
+name: Archive consented Konza projects
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/konza-archive.yml']
+permissions:
+  contents: write
+concurrency:
+  group: konza-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Copy consented records to the public data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q -b konza-submissions
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --heads origin refs/heads/konza-submissions | grep -q konza-submissions; then
+            git fetch --depth=1 origin refs/heads/konza-submissions
+            git reset --hard FETCH_HEAD
+          fi
+          python3 - <<'PY'
+          import json, pathlib, re, urllib.request, urllib.parse
+          root='https://konza-pilot-7c4b93e2.thrivingtune2.chatgpt.site/'
+          def read(path):
+              with urllib.request.urlopen(root+path, timeout=25) as r:
+                  return json.loads(r.read(8100000))
+          cursor=''
+          copied=0
+          while True:
+              page=read('list?'+urllib.parse.urlencode({'cursor':cursor}))
+              for key in page['keys']:
+                  if not re.fullmatch(r'records/[0-9a-f-]{36}\.json',key): raise ValueError('Invalid filename')
+                  path=pathlib.Path(key)
+                  if path.exists(): continue
+                  obj=read(key)
+                  if obj['permission']!='public-github-and-download-v1' or obj['id']!=path.stem: raise ValueError('Invalid receipt')
+                  path.parent.mkdir(exist_ok=True)
+                  path.write_text(json.dumps(obj,ensure_ascii=False)+'\n')
+                  copied+=1
+                  if copied>=40: break
+              cursor=page['next']
+              if not cursor or copied>=40: break
+          print('New records',copied)
+          PY
+          if [ ! -f README.md ]; then
+            echo 'Public Konza pilot records shared with permission. Each JSON contains the observer code, save time, draft or final status, and project. Use Open in the viewer to review a record. Treat these as unverified submissions.' > README.md
+          fi
+          git add README.md
+          if [ -d records ]; then git add -- records/*.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive public Konza pilot records'
+            git push origin HEAD:refs/heads/konza-submissions
+          fi

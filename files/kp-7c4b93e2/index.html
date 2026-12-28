@@ -1,0 +1,471 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer"><title>Woody cover • Konza Prairie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183c35;background:#f5f5ee;font:14px/1.45 system-ui,sans-serif}header,nav,.row,footer,.tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:#123c34;color:white;padding:16px 2vw;gap:14px}h1,h2,h3,p{margin:0}h1,h2{font:normal 25px/1.2 Georgia,serif}h2{font-size:22px}h3,.tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750}.tag{color:#e8ca8a}main{padding:0 2vw 15px;max-width:2200px;margin:auto}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #b9c9c0;border-radius:6px;padding:8px 11px;min-height:39px;max-width:100%}button{font-weight:600;cursor:pointer;touch-action:manipulation}button:hover:enabled{background:#e6efe7;color:#163e35}button.on,.primary,button[aria-pressed=true]{color:white;background:#21624f;border-color:#21624f}button:disabled{opacity:.45;cursor:default}header button{color:white;background:transparent;border-color:#ffffff66}header .primary,.gold{background:#f2d399;color:#183b33;border-color:#edcf91}.push{margin-left:auto}nav{padding:12px 0;gap:6px}nav select{font-weight:bold}#years{display:flex;gap:3px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 323px;gap:14px}.card,aside{background:white;border:1px solid #d4ddd5;border-radius:10px;overflow:hidden}.card{display:flex;flex-direction:column}#maps{display:flex;gap:2px;flex:1;min-height:465px;background:#253d36;height:calc(100dvh - 275px)}section{position:relative;flex:1;min-width:0}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}canvas.active{cursor:crosshair}.badge,.scale,.tools,.zoom{position:absolute;background:#10332eea;color:white;border-radius:6px;padding:6px 10px;pointer-events:none}.badge{top:12px;left:12px}.scale{bottom:12px;left:12px;font-size:12px}.scale i{display:block;border:solid white;border-width:0 1px 2px;height:5px}.zoom{top:12px;right:12px;display:grid;gap:3px;padding:3px;background:white;pointer-events:auto;color:#143e37}.zoom button{font-size:20px;border:0;padding:3px;width:39px}.tools{position:static;pointer-events:auto;border-radius:0;background:white;color:inherit;border-bottom:1px solid #dde5de;padding:9px}.tools label{font-size:13px}label{display:flex;align-items:center;gap:5px}input[type=checkbox]{min-height:0;width:17px;height:17px;accent-color:#21624f}#hint{padding:10px 13px;background:#ecf2eb;font-weight:550;min-height:42px}.bad{background:#fff0d9!important;color:#8b380b!important}aside{height:max(548px,calc(100dvh - 175px));overflow:auto}article{padding:15px;display:grid;gap:10px}article+article{border-top:1px solid #dbe2dd}small,.soft,footer{color:#536b62;font-size:13px}footer{padding:10px 0}table{width:100%;border-collapse:collapse;text-align:center;font-size:12px}td,th{padding:2px}td button{padding:3px;width:100%;min-height:34px;font-size:14px}.done{background:#dceee2}.draft{background:#fff0d4}.wide,textarea{width:100%}textarea{resize:vertical;min-height:54px}dialog{width:min(430px,95vw);border:0;padding:24px;border-radius:12px;color:inherit}dialog::backdrop{background:#08291fc0}dialog form,dialog div.grid{display:grid;gap:13px}dialog input:not([type=checkbox]){width:100%}summary{cursor:pointer;font-weight:600}details p{margin:8px 0}#notice{color:#994008}#editor{display:grid;gap:8px}.key{display:inline-block;border-radius:50%;width:11px;height:11px;margin-right:4px}.spread>*{flex:1}.bar{height:6px;background:#e8eeec;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#367663}#polylist{max-height:134px;overflow:auto;display:grid;gap:4px}#polylist button{text-align:left}#polylist button.on{border:2px solid #173930}#status{font-weight:600}button:focus-visible{outline:3px solid #d68424}#refyear{min-height:32px;padding:4px}[hidden]{display:none!important}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) 290px;gap:8px}article{padding:10px}.tools{gap:4px}button{padding:8px}.tools label{font-size:12px}#maps.split{flex-direction:column}header{gap:6px}}
+@media(max-width:760px){.layout{display:block}aside{margin-top:9px;height:auto}#maps{height:52dvh;min-height:340px}#maps.split{height:75dvh;min-height:520px}.tools,nav{gap:5px}header h1{font-size:21px}header .push{margin-left:0}header div:first-child{width:100%}button,select{min-height:42px}input,textarea{font-size:16px}#hint{font-size:13px}nav .push{margin-left:0}.badge{font-size:12px}#maps{flex:auto}}
+</style><body>
+<header><div><div class=tag>Konza Prairie &nbsp; / &nbsp; Research pilot</div><h1>Mapping woody cover</h1></div><div class="row push"><button id=help>Guide</button><button id=fresh>New project</button><button id=open>Open</button><button id=save>Save draft</button><button class=primary id=export>Finish &amp; download</button></div></header>
+<main><div class=row style="padding:8px 0"><select id=jump aria-label="Zoom to watershed"><option value="">All Konza</option></select><span id=receipt role=status></span><a class=push href="compare.html" target="_blank">Compare aerial photos</a></div><nav><button id=trace>Trace</button><button id=analysis>Analysis</button><span class=push></span><div id=years></div><button id=compare>Compare images</button><select id=refyear hidden aria-label="Reference image year"></select></nav>
+<div class=layout><div class=card>
+<div class=tools><button id=pan>Pan</button><button id=point>Points</button><button id=free>Freehand</button><button id=undo aria-label=Undo>↶ Undo</button><button id=redo aria-label=Redo>↷ Redo</button><button id=closePoly class=primary>Finish polygon</button><label class=push id=stylus><input type=checkbox id=pen>Pen mode</label><label><input type=checkbox id=lines checked>Watersheds</label><label><input type=checkbox id=smooth checked>Smooth</label></div>
+<div id=maps><section><canvas aria-label="Working image"></canvas><div class=badge></div><div class=zoom><button id=plus aria-label="Zoom in">+</button><button id=minus aria-label="Zoom out">−</button><button id=fit title="Zoom to plot" aria-label="Zoom to plot">◎</button><button id=home title="All Konza" aria-label="Show watershed">⛶</button></div><div class=scale></div></section><section hidden><canvas aria-label="Reference image"></canvas><div class=badge></div><div class=scale></div></section></div>
+<div id=hint role=status></div></div>
+<aside><article><div class=row><h2 id=title></h2><button id=add class="gold push">+ Plot</button></div><div id=shapeInfo style="margin:9px 0;color:#466459"></div><button hidden id=resizePlot>Change radius</button><div id=work></div><div id=notice role=alert></div></article>
+<article><div class=row><h3>Sampling record</h3><button class=push id=yearsBtn>Set years</button></div><div id=matrix></div><small>– Open &nbsp; • Draft &nbsp; ✓ Done &nbsp; ? Unclear</small><div id=status></div><button id=drop>Remove current plot…</button></article></aside></div>
+<footer><span id=source></span><span class=push id=autosave></span></footer></main>
+<input type=file id=file accept=".json" hidden><dialog id=modal><form id=form></form></dialog>
+<script src="tiles.js"></script><script src="areas.js"></script><script src="geo.js"></script><script src="meta.js"></script><script src="ref.js"></script><script src="1939.js"></script><script src="1962.js"></script><script src="1978.js"></script><script>/*The MIT License (MIT)
+
+Copyright (c) 2018 Mike Fogel <mike@fogel.ca> - covers everything not specially attributed to others below.
+
+Copyright (c) 2016 Alexander Milevski <info@w8r.name> - covers all portions originally part of github:w8r/martinez, from which this project was forked on Febuary 2, 2018.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t="undefined"!=typeof globalThis?globalThis:t||self).polygonClipping=e()}(this,(function(){"use strict";
+/**
+     * splaytree v3.1.2
+     * Fast Splay tree for Node and browser
+     *
+     * @author Alexander Milevski <info@w8r.name>
+     * @license MIT
+     * @preserve
+     */
+/*! *****************************************************************************
+    Copyright (c) Microsoft Corporation. All rights reserved.
+    Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+    this file except in compliance with the License. You may obtain a copy of the
+    License at http://www.apache.org/licenses/LICENSE-2.0
+
+    THIS CODE IS PROVIDED ON AN *AS IS* BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED
+    WARRANTIES OR CONDITIONS OF TITLE, FITNESS FOR A PARTICULAR PURPOSE,
+    MERCHANTABLITY OR NON-INFRINGEMENT.
+
+    See the Apache Version 2.0 License for specific language governing permissions
+    and limitations under the License.
+    ***************************************************************************** */function t(t,e){var n,r,i,o,s={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]};return o={next:l(0),throw:l(1),return:l(2)},"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function l(o){return function(l){return function(o){if(n)throw new TypeError("Generator is already executing.");for(;s;)try{if(n=1,r&&(i=2&o[0]?r.return:o[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,o[1])).done)return i;switch(r=0,i&&(o=[2&o[0],i.value]),o[0]){case 0:case 1:i=o;break;case 4:return s.label++,{value:o[1],done:!1};case 5:s.label++,r=o[1],o=[0];continue;case 7:o=s.ops.pop(),s.trys.pop();continue;default:if(!(i=s.trys,(i=i.length>0&&i[i.length-1])||6!==o[0]&&2!==o[0])){s=0;continue}if(3===o[0]&&(!i||o[1]>i[0]&&o[1]<i[3])){s.label=o[1];break}if(6===o[0]&&s.label<i[1]){s.label=i[1],i=o;break}if(i&&s.label<i[2]){s.label=i[2],s.ops.push(o);break}i[2]&&s.ops.pop(),s.trys.pop();continue}o=e.call(t,s)}catch(t){o=[6,t],r=0}finally{n=i=0}if(5&o[0])throw o[1];return{value:o[0]?o[1]:void 0,done:!0}}([o,l])}}}var e=function(t,e){this.next=null,this.key=t,this.data=e,this.left=null,this.right=null};function n(t,e){return t>e?1:t<e?-1:0}function r(t,n,r){for(var i=new e(null,null),o=i,s=i;;){var l=r(t,n.key);if(l<0){if(null===n.left)break;if(r(t,n.left.key)<0){var h=n.left;if(n.left=h.right,h.right=n,null===(n=h).left)break}s.left=n,s=n,n=n.left}else{if(!(l>0))break;if(null===n.right)break;if(r(t,n.right.key)>0){h=n.right;if(n.right=h.left,h.left=n,null===(n=h).right)break}o.right=n,o=n,n=n.right}}return o.right=n.left,s.left=n.right,n.left=i.right,n.right=i.left,n}function i(t,n,i,o){var s=new e(t,n);if(null===i)return s.left=s.right=null,s;var l=o(t,(i=r(t,i,o)).key);return l<0?(s.left=i.left,s.right=i,i.left=null):l>=0&&(s.right=i.right,s.left=i,i.right=null),s}function o(t,e,n){var i=null,o=null;if(e){var s=n((e=r(t,e,n)).key,t);0===s?(i=e.left,o=e.right):s<0?(o=e.right,e.right=null,i=e):(i=e.left,e.left=null,o=e)}return{left:i,right:o}}function s(t,e,n,r,i){if(t){r(e+(n?"└── ":"├── ")+i(t)+"\n");var o=e+(n?"    ":"│   ");t.left&&s(t.left,o,!1,r,i),t.right&&s(t.right,o,!0,r,i)}}var l=function(){function l(t){void 0===t&&(t=n),this._root=null,this._size=0,this._comparator=t}return l.prototype.insert=function(t,e){return this._size++,this._root=i(t,e,this._root,this._comparator)},l.prototype.add=function(t,n){var i=new e(t,n);null===this._root&&(i.left=i.right=null,this._size++,this._root=i);var o=this._comparator,s=r(t,this._root,o),l=o(t,s.key);return 0===l?this._root=s:(l<0?(i.left=s.left,i.right=s,s.left=null):l>0&&(i.right=s.right,i.left=s,s.right=null),this._size++,this._root=i),this._root},l.prototype.remove=function(t){this._root=this._remove(t,this._root,this._comparator)},l.prototype._remove=function(t,e,n){var i;return null===e?null:0===n(t,(e=r(t,e,n)).key)?(null===e.left?i=e.right:(i=r(t,e.left,n)).right=e.right,this._size--,i):e},l.prototype.pop=function(){var t=this._root;if(t){for(;t.left;)t=t.left;return this._root=r(t.key,this._root,this._comparator),this._root=this._remove(t.key,this._root,this._comparator),{key:t.key,data:t.data}}return null},l.prototype.findStatic=function(t){for(var e=this._root,n=this._comparator;e;){var r=n(t,e.key);if(0===r)return e;e=r<0?e.left:e.right}return null},l.prototype.find=function(t){return this._root&&(this._root=r(t,this._root,this._comparator),0!==this._comparator(t,this._root.key))?null:this._root},l.prototype.contains=function(t){for(var e=this._root,n=this._comparator;e;){var r=n(t,e.key);if(0===r)return!0;e=r<0?e.left:e.right}return!1},l.prototype.forEach=function(t,e){for(var n=this._root,r=[],i=!1;!i;)null!==n?(r.push(n),n=n.left):0!==r.length?(n=r.pop(),t.call(e,n),n=n.right):i=!0;return this},l.prototype.range=function(t,e,n,r){for(var i=[],o=this._comparator,s=this._root;0!==i.length||s;)if(s)i.push(s),s=s.left;else{if(o((s=i.pop()).key,e)>0)break;if(o(s.key,t)>=0&&n.call(r,s))return this;s=s.right}return this},l.prototype.keys=function(){var t=[];return this.forEach((function(e){var n=e.key;return t.push(n)})),t},l.prototype.values=function(){var t=[];return this.forEach((function(e){var n=e.data;return t.push(n)})),t},l.prototype.min=function(){return this._root?this.minNode(this._root).key:null},l.prototype.max=function(){return this._root?this.maxNode(this._root).key:null},l.prototype.minNode=function(t){if(void 0===t&&(t=this._root),t)for(;t.left;)t=t.left;return t},l.prototype.maxNode=function(t){if(void 0===t&&(t=this._root),t)for(;t.right;)t=t.right;return t},l.prototype.at=function(t){for(var e=this._root,n=!1,r=0,i=[];!n;)if(e)i.push(e),e=e.left;else if(i.length>0){if(e=i.pop(),r===t)return e;r++,e=e.right}else n=!0;return null},l.prototype.next=function(t){var e=this._root,n=null;if(t.right){for(n=t.right;n.left;)n=n.left;return n}for(var r=this._comparator;e;){var i=r(t.key,e.key);if(0===i)break;i<0?(n=e,e=e.left):e=e.right}return n},l.prototype.prev=function(t){var e=this._root,n=null;if(null!==t.left){for(n=t.left;n.right;)n=n.right;return n}for(var r=this._comparator;e;){var i=r(t.key,e.key);if(0===i)break;i<0?e=e.left:(n=e,e=e.right)}return n},l.prototype.clear=function(){return this._root=null,this._size=0,this},l.prototype.toList=function(){return function(t){var n=t,r=[],i=!1,o=new e(null,null),s=o;for(;!i;)n?(r.push(n),n=n.left):r.length>0?n=(n=s=s.next=r.pop()).right:i=!0;return s.next=null,o.next}(this._root)},l.prototype.load=function(t,n,r){void 0===n&&(n=[]),void 0===r&&(r=!1);var i=t.length,o=this._comparator;if(r&&f(t,n,0,i-1,o),null===this._root)this._root=h(t,n,0,i),this._size=i;else{var s=function(t,n,r){var i=new e(null,null),o=i,s=t,l=n;for(;null!==s&&null!==l;)r(s.key,l.key)<0?(o.next=s,s=s.next):(o.next=l,l=l.next),o=o.next;null!==s?o.next=s:null!==l&&(o.next=l);return i.next}(this.toList(),function(t,n){for(var r=new e(null,null),i=r,o=0;o<t.length;o++)i=i.next=new e(t[o],n[o]);return i.next=null,r.next}(t,n),o);i=this._size+i,this._root=u({head:s},0,i)}return this},l.prototype.isEmpty=function(){return null===this._root},Object.defineProperty(l.prototype,"size",{get:function(){return this._size},enumerable:!0,configurable:!0}),Object.defineProperty(l.prototype,"root",{get:function(){return this._root},enumerable:!0,configurable:!0}),l.prototype.toString=function(t){void 0===t&&(t=function(t){return String(t.key)});var e=[];return s(this._root,"",!0,(function(t){return e.push(t)}),t),e.join("")},l.prototype.update=function(t,e,n){var s=this._comparator,l=o(t,this._root,s),h=l.left,u=l.right;s(t,e)<0?u=i(e,n,u,s):h=i(e,n,h,s),this._root=function(t,e,n){return null===e?t:(null===t||((e=r(t.key,e,n)).left=t),e)}(h,u,s)},l.prototype.split=function(t){return o(t,this._root,this._comparator)},l.prototype[Symbol.iterator]=function(){var e,n,r;return t(this,(function(t){switch(t.label){case 0:e=this._root,n=[],r=!1,t.label=1;case 1:return r?[3,6]:null===e?[3,2]:(n.push(e),e=e.left,[3,5]);case 2:return 0===n.length?[3,4]:[4,e=n.pop()];case 3:return t.sent(),e=e.right,[3,5];case 4:r=!0,t.label=5;case 5:return[3,1];case 6:return[2]}}))},l}();function h(t,n,r,i){var o=i-r;if(o>0){var s=r+Math.floor(o/2),l=t[s],u=n[s],f=new e(l,u);return f.left=h(t,n,r,s),f.right=h(t,n,s+1,i),f}return null}function u(t,e,n){var r=n-e;if(r>0){var i=e+Math.floor(r/2),o=u(t,e,i),s=t.head;return s.left=o,t.head=t.head.next,s.right=u(t,i+1,n),s}return null}function f(t,e,n,r,i){if(!(n>=r)){for(var o=t[n+r>>1],s=n-1,l=r+1;;){do{s++}while(i(t[s],o)<0);do{l--}while(i(t[l],o)>0);if(s>=l)break;var h=t[s];t[s]=t[l],t[l]=h,h=e[s],e[s]=e[l],e[l]=h}f(t,e,n,l,i),f(t,e,l+1,r,i)}}const c=(t,e)=>t.ll.x<=e.x&&e.x<=t.ur.x&&t.ll.y<=e.y&&e.y<=t.ur.y,p=(t,e)=>{if(e.ur.x<t.ll.x||t.ur.x<e.ll.x||e.ur.y<t.ll.y||t.ur.y<e.ll.y)return null;const n=t.ll.x<e.ll.x?e.ll.x:t.ll.x,r=t.ur.x<e.ur.x?t.ur.x:e.ur.x;return{ll:{x:n,y:t.ll.y<e.ll.y?e.ll.y:t.ll.y},ur:{x:r,y:t.ur.y<e.ur.y?t.ur.y:e.ur.y}}};let g=Number.EPSILON;void 0===g&&(g=Math.pow(2,-52));const a=g*g,y=(t,e)=>{if(-g<t&&t<g&&-g<e&&e<g)return 0;const n=t-e;return n*n<a*t*e?0:t<e?-1:1};class x{constructor(){this.tree=new l,this.round(0)}round(t){const e=this.tree.add(t),n=this.tree.prev(e);if(null!==n&&0===y(e.key,n.key))return this.tree.remove(t),n.key;const r=this.tree.next(e);return null!==r&&0===y(e.key,r.key)?(this.tree.remove(t),r.key):t}}const b=new class{constructor(){this.reset()}reset(){this.xRounder=new x,this.yRounder=new x}round(t,e){return{x:this.xRounder.round(t),y:this.yRounder.round(e)}}},v=11102230246251565e-32,d=134217729,m=(3+8*v)*v;function E(t,e,n,r,i){let o,s,l,h,u=e[0],f=r[0],c=0,p=0;f>u==f>-u?(o=u,u=e[++c]):(o=f,f=r[++p]);let g=0;if(c<t&&p<n)for(f>u==f>-u?(s=u+o,l=o-(s-u),u=e[++c]):(s=f+o,l=o-(s-f),f=r[++p]),o=s,0!==l&&(i[g++]=l);c<t&&p<n;)f>u==f>-u?(s=o+u,h=s-o,l=o-(s-h)+(u-h),u=e[++c]):(s=o+f,h=s-o,l=o-(s-h)+(f-h),f=r[++p]),o=s,0!==l&&(i[g++]=l);for(;c<t;)s=o+u,h=s-o,l=o-(s-h)+(u-h),u=e[++c],o=s,0!==l&&(i[g++]=l);for(;p<n;)s=o+f,h=s-o,l=o-(s-h)+(f-h),f=r[++p],o=s,0!==l&&(i[g++]=l);return 0===o&&0!==g||(i[g++]=o),g}function S(t){return new Float64Array(t)}const _=22204460492503146e-32,w=11093356479670487e-47,k=S(4),R=S(8),I=S(12),P=S(16),N=S(4);function A(t,e,n,r,i,o){const s=(e-o)*(n-i),l=(t-i)*(r-o),h=s-l,u=Math.abs(s+l);return Math.abs(h)>=33306690738754716e-32*u?h:-function(t,e,n,r,i,o,s){let l,h,u,f,c,p,g,a,y,x,b,v,S,A,O,L,$,M;const z=t-i,B=n-i,G=e-o,T=r-o;A=z*T,p=d*z,g=p-(p-z),a=z-g,p=d*T,y=p-(p-T),x=T-y,O=a*x-(A-g*y-a*y-g*x),L=G*B,p=d*G,g=p-(p-G),a=G-g,p=d*B,y=p-(p-B),x=B-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,k[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,k[1]=S-(b+c)+(c-L),M=v+b,c=M-v,k[2]=v-(M-c)+(b-c),k[3]=M;let q=function(t,e){let n=e[0];for(let r=1;r<t;r++)n+=e[r];return n}(4,k),C=_*s;if(q>=C||-q>=C)return q;if(c=t-z,l=t-(z+c)+(c-i),c=n-B,u=n-(B+c)+(c-i),c=e-G,h=e-(G+c)+(c-o),c=r-T,f=r-(T+c)+(c-o),0===l&&0===h&&0===u&&0===f)return q;if(C=w*s+m*Math.abs(q),q+=z*f+T*l-(G*u+B*h),q>=C||-q>=C)return q;A=l*T,p=d*l,g=p-(p-l),a=l-g,p=d*T,y=p-(p-T),x=T-y,O=a*x-(A-g*y-a*y-g*x),L=h*B,p=d*h,g=p-(p-h),a=h-g,p=d*B,y=p-(p-B),x=B-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const F=E(4,k,4,N,R);A=z*f,p=d*z,g=p-(p-z),a=z-g,p=d*f,y=p-(p-f),x=f-y,O=a*x-(A-g*y-a*y-g*x),L=G*u,p=d*G,g=p-(p-G),a=G-g,p=d*u,y=p-(p-u),x=u-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const j=E(F,R,4,N,I);A=l*f,p=d*l,g=p-(p-l),a=l-g,p=d*f,y=p-(p-f),x=f-y,O=a*x-(A-g*y-a*y-g*x),L=h*u,p=d*h,g=p-(p-h),a=h-g,p=d*u,y=p-(p-u),x=u-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const U=E(j,I,4,N,P);return P[U-1]}(t,e,n,r,i,o,u)}const O=(t,e)=>t.x*e.y-t.y*e.x,L=(t,e)=>t.x*e.x+t.y*e.y,$=(t,e,n)=>{const r=A(t.x,t.y,e.x,e.y,n.x,n.y);return r>0?-1:r<0?1:0},M=t=>Math.sqrt(L(t,t)),z=(t,e,n)=>{const r={x:e.x-t.x,y:e.y-t.y},i={x:n.x-t.x,y:n.y-t.y};return O(i,r)/M(i)/M(r)},B=(t,e,n)=>{const r={x:e.x-t.x,y:e.y-t.y},i={x:n.x-t.x,y:n.y-t.y};return L(i,r)/M(i)/M(r)},G=(t,e,n)=>0===e.y?null:{x:t.x+e.x/e.y*(n-t.y),y:n},T=(t,e,n)=>0===e.x?null:{x:n,y:t.y+e.y/e.x*(n-t.x)};class q{static compare(t,e){const n=q.comparePoints(t.point,e.point);return 0!==n?n:(t.point!==e.point&&t.link(e),t.isLeft!==e.isLeft?t.isLeft?1:-1:F.compare(t.segment,e.segment))}static comparePoints(t,e){return t.x<e.x?-1:t.x>e.x?1:t.y<e.y?-1:t.y>e.y?1:0}constructor(t,e){void 0===t.events?t.events=[this]:t.events.push(this),this.point=t,this.isLeft=e}link(t){if(t.point===this.point)throw new Error("Tried to link already linked events");const e=t.point.events;for(let t=0,n=e.length;t<n;t++){const n=e[t];this.point.events.push(n),n.point=this.point}this.checkForConsuming()}checkForConsuming(){const t=this.point.events.length;for(let e=0;e<t;e++){const n=this.point.events[e];if(void 0===n.segment.consumedBy)for(let r=e+1;r<t;r++){const t=this.point.events[r];void 0===t.consumedBy&&(n.otherSE.point.events===t.otherSE.point.events&&n.segment.consume(t.segment))}}}getAvailableLinkedEvents(){const t=[];for(let e=0,n=this.point.events.length;e<n;e++){const n=this.point.events[e];n!==this&&!n.segment.ringOut&&n.segment.isInResult()&&t.push(n)}return t}getLeftmostComparator(t){const e=new Map,n=n=>{const r=n.otherSE;e.set(n,{sine:z(this.point,t.point,r.point),cosine:B(this.point,t.point,r.point)})};return(t,r)=>{e.has(t)||n(t),e.has(r)||n(r);const{sine:i,cosine:o}=e.get(t),{sine:s,cosine:l}=e.get(r);return i>=0&&s>=0?o<l?1:o>l?-1:0:i<0&&s<0?o<l?-1:o>l?1:0:s<i?-1:s>i?1:0}}}let C=0;class F{static compare(t,e){const n=t.leftSE.point.x,r=e.leftSE.point.x,i=t.rightSE.point.x,o=e.rightSE.point.x;if(o<n)return 1;if(i<r)return-1;const s=t.leftSE.point.y,l=e.leftSE.point.y,h=t.rightSE.point.y,u=e.rightSE.point.y;if(n<r){if(l<s&&l<h)return 1;if(l>s&&l>h)return-1;const n=t.comparePoint(e.leftSE.point);if(n<0)return 1;if(n>0)return-1;const r=e.comparePoint(t.rightSE.point);return 0!==r?r:-1}if(n>r){if(s<l&&s<u)return-1;if(s>l&&s>u)return 1;const n=e.comparePoint(t.leftSE.point);if(0!==n)return n;const r=t.comparePoint(e.rightSE.point);return r<0?1:r>0?-1:1}if(s<l)return-1;if(s>l)return 1;if(i<o){const n=e.comparePoint(t.rightSE.point);if(0!==n)return n}if(i>o){const n=t.comparePoint(e.rightSE.point);if(n<0)return 1;if(n>0)return-1}if(i!==o){const t=h-s,e=i-n,f=u-l,c=o-r;if(t>e&&f<c)return 1;if(t<e&&f>c)return-1}return i>o?1:i<o||h<u?-1:h>u?1:t.id<e.id?-1:t.id>e.id?1:0}constructor(t,e,n,r){this.id=++C,this.leftSE=t,t.segment=this,t.otherSE=e,this.rightSE=e,e.segment=this,e.otherSE=t,this.rings=n,this.windings=r}static fromRing(t,e,n){let r,i,o;const s=q.comparePoints(t,e);if(s<0)r=t,i=e,o=1;else{if(!(s>0))throw new Error(`Tried to create degenerate segment at [${t.x}, ${t.y}]`);r=e,i=t,o=-1}const l=new q(r,!0),h=new q(i,!1);return new F(l,h,[n],[o])}replaceRightSE(t){this.rightSE=t,this.rightSE.segment=this,this.rightSE.otherSE=this.leftSE,this.leftSE.otherSE=this.rightSE}bbox(){const t=this.leftSE.point.y,e=this.rightSE.point.y;return{ll:{x:this.leftSE.point.x,y:t<e?t:e},ur:{x:this.rightSE.point.x,y:t>e?t:e}}}vector(){return{x:this.rightSE.point.x-this.leftSE.point.x,y:this.rightSE.point.y-this.leftSE.point.y}}isAnEndpoint(t){return t.x===this.leftSE.point.x&&t.y===this.leftSE.point.y||t.x===this.rightSE.point.x&&t.y===this.rightSE.point.y}comparePoint(t){if(this.isAnEndpoint(t))return 0;const e=this.leftSE.point,n=this.rightSE.point,r=this.vector();if(e.x===n.x)return t.x===e.x?0:t.x<e.x?1:-1;const i=(t.y-e.y)/r.y,o=e.x+i*r.x;if(t.x===o)return 0;const s=(t.x-e.x)/r.x,l=e.y+s*r.y;return t.y===l?0:t.y<l?-1:1}getIntersection(t){const e=this.bbox(),n=t.bbox(),r=p(e,n);if(null===r)return null;const i=this.leftSE.point,o=this.rightSE.point,s=t.leftSE.point,l=t.rightSE.point,h=c(e,s)&&0===this.comparePoint(s),u=c(n,i)&&0===t.comparePoint(i),f=c(e,l)&&0===this.comparePoint(l),g=c(n,o)&&0===t.comparePoint(o);if(u&&h)return g&&!f?o:!g&&f?l:null;if(u)return f&&i.x===l.x&&i.y===l.y?null:i;if(h)return g&&o.x===s.x&&o.y===s.y?null:s;if(g&&f)return null;if(g)return o;if(f)return l;const a=((t,e,n,r)=>{if(0===e.x)return T(n,r,t.x);if(0===r.x)return T(t,e,n.x);if(0===e.y)return G(n,r,t.y);if(0===r.y)return G(t,e,n.y);const i=O(e,r);if(0==i)return null;const o={x:n.x-t.x,y:n.y-t.y},s=O(o,e)/i,l=O(o,r)/i;return{x:(t.x+l*e.x+(n.x+s*r.x))/2,y:(t.y+l*e.y+(n.y+s*r.y))/2}})(i,this.vector(),s,t.vector());return null===a?null:c(r,a)?b.round(a.x,a.y):null}split(t){const e=[],n=void 0!==t.events,r=new q(t,!0),i=new q(t,!1),o=this.rightSE;this.replaceRightSE(i),e.push(i),e.push(r);const s=new F(r,o,this.rings.slice(),this.windings.slice());return q.comparePoints(s.leftSE.point,s.rightSE.point)>0&&s.swapEvents(),q.comparePoints(this.leftSE.point,this.rightSE.point)>0&&this.swapEvents(),n&&(r.checkForConsuming(),i.checkForConsuming()),e}swapEvents(){const t=this.rightSE;this.rightSE=this.leftSE,this.leftSE=t,this.leftSE.isLeft=!0,this.rightSE.isLeft=!1;for(let t=0,e=this.windings.length;t<e;t++)this.windings[t]*=-1}consume(t){let e=this,n=t;for(;e.consumedBy;)e=e.consumedBy;for(;n.consumedBy;)n=n.consumedBy;const r=F.compare(e,n);if(0!==r){if(r>0){const t=e;e=n,n=t}if(e.prev===n){const t=e;e=n,n=t}for(let t=0,r=n.rings.length;t<r;t++){const r=n.rings[t],i=n.windings[t],o=e.rings.indexOf(r);-1===o?(e.rings.push(r),e.windings.push(i)):e.windings[o]+=i}n.rings=null,n.windings=null,n.consumedBy=e,n.leftSE.consumedBy=e.leftSE,n.rightSE.consumedBy=e.rightSE}}prevInResult(){return void 0!==this._prevInResult||(this.prev?this.prev.isInResult()?this._prevInResult=this.prev:this._prevInResult=this.prev.prevInResult():this._prevInResult=null),this._prevInResult}beforeState(){if(void 0!==this._beforeState)return this._beforeState;if(this.prev){const t=this.prev.consumedBy||this.prev;this._beforeState=t.afterState()}else this._beforeState={rings:[],windings:[],multiPolys:[]};return this._beforeState}afterState(){if(void 0!==this._afterState)return this._afterState;const t=this.beforeState();this._afterState={rings:t.rings.slice(0),windings:t.windings.slice(0),multiPolys:[]};const e=this._afterState.rings,n=this._afterState.windings,r=this._afterState.multiPolys;for(let t=0,r=this.rings.length;t<r;t++){const r=this.rings[t],i=this.windings[t],o=e.indexOf(r);-1===o?(e.push(r),n.push(i)):n[o]+=i}const i=[],o=[];for(let t=0,r=e.length;t<r;t++){if(0===n[t])continue;const r=e[t],s=r.poly;if(-1===o.indexOf(s))if(r.isExterior)i.push(s);else{-1===o.indexOf(s)&&o.push(s);const t=i.indexOf(r.poly);-1!==t&&i.splice(t,1)}}for(let t=0,e=i.length;t<e;t++){const e=i[t].multiPoly;-1===r.indexOf(e)&&r.push(e)}return this._afterState}isInResult(){if(this.consumedBy)return!1;if(void 0!==this._isInResult)return this._isInResult;const t=this.beforeState().multiPolys,e=this.afterState().multiPolys;switch(H.type){case"union":{const n=0===t.length,r=0===e.length;this._isInResult=n!==r;break}case"intersection":{let n,r;t.length<e.length?(n=t.length,r=e.length):(n=e.length,r=t.length),this._isInResult=r===H.numMultiPolys&&n<r;break}case"xor":{const n=Math.abs(t.length-e.length);this._isInResult=n%2==1;break}case"difference":{const n=t=>1===t.length&&t[0].isSubject;this._isInResult=n(t)!==n(e);break}default:throw new Error(`Unrecognized operation type found ${H.type}`)}return this._isInResult}}class j{constructor(t,e,n){if(!Array.isArray(t)||0===t.length)throw new Error("Input geometry is not a valid Polygon or MultiPolygon");if(this.poly=e,this.isExterior=n,this.segments=[],"number"!=typeof t[0][0]||"number"!=typeof t[0][1])throw new Error("Input geometry is not a valid Polygon or MultiPolygon");const r=b.round(t[0][0],t[0][1]);this.bbox={ll:{x:r.x,y:r.y},ur:{x:r.x,y:r.y}};let i=r;for(let e=1,n=t.length;e<n;e++){if("number"!=typeof t[e][0]||"number"!=typeof t[e][1])throw new Error("Input geometry is not a valid Polygon or MultiPolygon");let n=b.round(t[e][0],t[e][1]);n.x===i.x&&n.y===i.y||(this.segments.push(F.fromRing(i,n,this)),n.x<this.bbox.ll.x&&(this.bbox.ll.x=n.x),n.y<this.bbox.ll.y&&(this.bbox.ll.y=n.y),n.x>this.bbox.ur.x&&(this.bbox.ur.x=n.x),n.y>this.bbox.ur.y&&(this.bbox.ur.y=n.y),i=n)}r.x===i.x&&r.y===i.y||this.segments.push(F.fromRing(i,r,this))}getSweepEvents(){const t=[];for(let e=0,n=this.segments.length;e<n;e++){const n=this.segments[e];t.push(n.leftSE),t.push(n.rightSE)}return t}}class U{constructor(t,e){if(!Array.isArray(t))throw new Error("Input geometry is not a valid Polygon or MultiPolygon");this.exteriorRing=new j(t[0],this,!0),this.bbox={ll:{x:this.exteriorRing.bbox.ll.x,y:this.exteriorRing.bbox.ll.y},ur:{x:this.exteriorRing.bbox.ur.x,y:this.exteriorRing.bbox.ur.y}},this.interiorRings=[];for(let e=1,n=t.length;e<n;e++){const n=new j(t[e],this,!1);n.bbox.ll.x<this.bbox.ll.x&&(this.bbox.ll.x=n.bbox.ll.x),n.bbox.ll.y<this.bbox.ll.y&&(this.bbox.ll.y=n.bbox.ll.y),n.bbox.ur.x>this.bbox.ur.x&&(this.bbox.ur.x=n.bbox.ur.x),n.bbox.ur.y>this.bbox.ur.y&&(this.bbox.ur.y=n.bbox.ur.y),this.interiorRings.push(n)}this.multiPoly=e}getSweepEvents(){const t=this.exteriorRing.getSweepEvents();for(let e=0,n=this.interiorRings.length;e<n;e++){const n=this.interiorRings[e].getSweepEvents();for(let e=0,r=n.length;e<r;e++)t.push(n[e])}return t}}class Y{constructor(t,e){if(!Array.isArray(t))throw new Error("Input geometry is not a valid Polygon or MultiPolygon");try{"number"==typeof t[0][0][0]&&(t=[t])}catch(t){}this.polys=[],this.bbox={ll:{x:Number.POSITIVE_INFINITY,y:Number.POSITIVE_INFINITY},ur:{x:Number.NEGATIVE_INFINITY,y:Number.NEGATIVE_INFINITY}};for(let e=0,n=t.length;e<n;e++){const n=new U(t[e],this);n.bbox.ll.x<this.bbox.ll.x&&(this.bbox.ll.x=n.bbox.ll.x),n.bbox.ll.y<this.bbox.ll.y&&(this.bbox.ll.y=n.bbox.ll.y),n.bbox.ur.x>this.bbox.ur.x&&(this.bbox.ur.x=n.bbox.ur.x),n.bbox.ur.y>this.bbox.ur.y&&(this.bbox.ur.y=n.bbox.ur.y),this.polys.push(n)}this.isSubject=e}getSweepEvents(){const t=[];for(let e=0,n=this.polys.length;e<n;e++){const n=this.polys[e].getSweepEvents();for(let e=0,r=n.length;e<r;e++)t.push(n[e])}return t}}class V{static factory(t){const e=[];for(let n=0,r=t.length;n<r;n++){const r=t[n];if(!r.isInResult()||r.ringOut)continue;let i=null,o=r.leftSE,s=r.rightSE;const l=[o],h=o.point,u=[];for(;i=o,o=s,l.push(o),o.point!==h;)for(;;){const t=o.getAvailableLinkedEvents();if(0===t.length){const t=l[0].point,e=l[l.length-1].point;throw new Error(`Unable to complete output ring starting at [${t.x}, ${t.y}]. Last matching segment found ends at [${e.x}, ${e.y}].`)}if(1===t.length){s=t[0].otherSE;break}let n=null;for(let t=0,e=u.length;t<e;t++)if(u[t].point===o.point){n=t;break}if(null!==n){const t=u.splice(n)[0],r=l.splice(t.index);r.unshift(r[0].otherSE),e.push(new V(r.reverse()));continue}u.push({index:l.length,point:o.point});const r=o.getLeftmostComparator(i);s=t.sort(r)[0].otherSE;break}e.push(new V(l))}return e}constructor(t){this.events=t;for(let e=0,n=t.length;e<n;e++)t[e].segment.ringOut=this;this.poly=null}getGeom(){let t=this.events[0].point;const e=[t];for(let n=1,r=this.events.length-1;n<r;n++){const r=this.events[n].point,i=this.events[n+1].point;0!==$(r,t,i)&&(e.push(r),t=r)}if(1===e.length)return null;const n=e[0],r=e[1];0===$(n,t,r)&&e.shift(),e.push(e[0]);const i=this.isExteriorRing()?1:-1,o=this.isExteriorRing()?0:e.length-1,s=this.isExteriorRing()?e.length:-1,l=[];for(let t=o;t!=s;t+=i)l.push([e[t].x,e[t].y]);return l}isExteriorRing(){if(void 0===this._isExteriorRing){const t=this.enclosingRing();this._isExteriorRing=!t||!t.isExteriorRing()}return this._isExteriorRing}enclosingRing(){return void 0===this._enclosingRing&&(this._enclosingRing=this._calcEnclosingRing()),this._enclosingRing}_calcEnclosingRing(){let t=this.events[0];for(let e=1,n=this.events.length;e<n;e++){const n=this.events[e];q.compare(t,n)>0&&(t=n)}let e=t.segment.prevInResult(),n=e?e.prevInResult():null;for(;;){if(!e)return null;if(!n)return e.ringOut;if(n.ringOut!==e.ringOut)return n.ringOut.enclosingRing()!==e.ringOut?e.ringOut:e.ringOut.enclosingRing();e=n.prevInResult(),n=e?e.prevInResult():null}}}class X{constructor(t){this.exteriorRing=t,t.poly=this,this.interiorRings=[]}addInterior(t){this.interiorRings.push(t),t.poly=this}getGeom(){const t=[this.exteriorRing.getGeom()];if(null===t[0])return null;for(let e=0,n=this.interiorRings.length;e<n;e++){const n=this.interiorRings[e].getGeom();null!==n&&t.push(n)}return t}}class Q{constructor(t){this.rings=t,this.polys=this._composePolys(t)}getGeom(){const t=[];for(let e=0,n=this.polys.length;e<n;e++){const n=this.polys[e].getGeom();null!==n&&t.push(n)}return t}_composePolys(t){const e=[];for(let n=0,r=t.length;n<r;n++){const r=t[n];if(!r.poly)if(r.isExteriorRing())e.push(new X(r));else{const t=r.enclosingRing();t.poly||e.push(new X(t)),t.poly.addInterior(r)}}return e}}class W{constructor(t){let e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:F.compare;this.queue=t,this.tree=new l(e),this.segments=[]}process(t){const e=t.segment,n=[];if(t.consumedBy)return t.isLeft?this.queue.remove(t.otherSE):this.tree.remove(e),n;const r=t.isLeft?this.tree.add(e):this.tree.find(e);if(!r)throw new Error(`Unable to find segment #${e.id} [${e.leftSE.point.x}, ${e.leftSE.point.y}] -> [${e.rightSE.point.x}, ${e.rightSE.point.y}] in SweepLine tree.`);let i,o,s=r,l=r;for(;void 0===i;)s=this.tree.prev(s),null===s?i=null:void 0===s.key.consumedBy&&(i=s.key);for(;void 0===o;)l=this.tree.next(l),null===l?o=null:void 0===l.key.consumedBy&&(o=l.key);if(t.isLeft){let r=null;if(i){const t=i.getIntersection(e);if(null!==t&&(e.isAnEndpoint(t)||(r=t),!i.isAnEndpoint(t))){const e=this._splitSafely(i,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}let s=null;if(o){const t=o.getIntersection(e);if(null!==t&&(e.isAnEndpoint(t)||(s=t),!o.isAnEndpoint(t))){const e=this._splitSafely(o,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}if(null!==r||null!==s){let t=null;if(null===r)t=s;else if(null===s)t=r;else{t=q.comparePoints(r,s)<=0?r:s}this.queue.remove(e.rightSE),n.push(e.rightSE);const i=e.split(t);for(let t=0,e=i.length;t<e;t++)n.push(i[t])}n.length>0?(this.tree.remove(e),n.push(t)):(this.segments.push(e),e.prev=i)}else{if(i&&o){const t=i.getIntersection(o);if(null!==t){if(!i.isAnEndpoint(t)){const e=this._splitSafely(i,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}if(!o.isAnEndpoint(t)){const e=this._splitSafely(o,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}}this.tree.remove(e)}return n}_splitSafely(t,e){this.tree.remove(t);const n=t.rightSE;this.queue.remove(n);const r=t.split(e);return r.push(n),void 0===t.consumedBy&&this.tree.add(t),r}}const Z="undefined"!=typeof process&&process.env.POLYGON_CLIPPING_MAX_QUEUE_SIZE||1e6,D="undefined"!=typeof process&&process.env.POLYGON_CLIPPING_MAX_SWEEPLINE_SEGMENTS||1e6;const H=new class{run(t,e,n){H.type=t,b.reset();const r=[new Y(e,!0)];for(let t=0,e=n.length;t<e;t++)r.push(new Y(n[t],!1));if(H.numMultiPolys=r.length,"difference"===H.type){const t=r[0];let e=1;for(;e<r.length;)null!==p(r[e].bbox,t.bbox)?e++:r.splice(e,1)}if("intersection"===H.type)for(let t=0,e=r.length;t<e;t++){const e=r[t];for(let n=t+1,i=r.length;n<i;n++)if(null===p(e.bbox,r[n].bbox))return[]}const i=new l(q.compare);for(let t=0,e=r.length;t<e;t++){const e=r[t].getSweepEvents();for(let t=0,n=e.length;t<n;t++)if(i.insert(e[t]),i.size>Z)throw new Error("Infinite loop when putting segment endpoints in a priority queue (queue size too big).")}const o=new W(i);let s=i.size,h=i.pop();for(;h;){const t=h.key;if(i.size===s){const e=t.segment;throw new Error(`Unable to pop() ${t.isLeft?"left":"right"} SweepEvent [${t.point.x}, ${t.point.y}] from segment #${e.id} [${e.leftSE.point.x}, ${e.leftSE.point.y}] -> [${e.rightSE.point.x}, ${e.rightSE.point.y}] from queue.`)}if(i.size>Z)throw new Error("Infinite loop when passing sweep line over endpoints (queue size too big).");if(o.segments.length>D)throw new Error("Infinite loop when passing sweep line over endpoints (too many sweep line segments).");const e=o.process(t);for(let t=0,n=e.length;t<n;t++){const n=e[t];void 0===n.consumedBy&&i.insert(n)}s=i.size,h=i.pop()}b.reset();const u=V.factory(o.segments);return new Q(u).getGeom()}};var J={union:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("union",t,n)},intersection:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("intersection",t,n)},xor:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("xor",t,n)},difference:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("difference",t,n)}};return J}));
+
+</script><script>Object.assign(layers,ref);
+const $=id=>document.getElementById(id), cache=new Map(), small=typeof embedded!='undefined', box=small?[709200,709950,4327200,4328050]:[706195,712928,4326825,4334742]
+let X=709555,Y=4327650,m=.6,frame,coord,drag
+const palette={sh:'#efae3b',tr:'#3bdb8b',un:'#d9a5f5'}, labels={sh:'Shrub',tr:'Tree',un:'Uncertain woody'};
+const stamp=()=>new Date().toISOString(), uid=()=>globalThis.crypto?.randomUUID?.()||('p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function cross(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])}
+function onSegment(a,b,p){return Math.abs(cross(a,b,p))<1e-6&&p[0]>=Math.min(a[0],b[0])-1e-7&&p[0]<=Math.max(a[0],b[0])+1e-7&&p[1]>=Math.min(a[1],b[1])-1e-7&&p[1]<=Math.max(a[1],b[1])+1e-7}
+function intersects(a,b,c,d){const x=cross(a,b,c),y=cross(a,b,d),z=cross(c,d,a),w=cross(c,d,b);return (x*y<0&&z*w<0)||onSegment(a,b,c)||onSegment(a,b,d)||onSegment(c,d,a)||onSegment(c,d,b)}
+function properCross(a,b,c,d){return cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0}
+function contains(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(onSegment(a,b,p))return 0;if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside?1:-1}
+function areaOf(v){const [x,y]=v[0];return Math.abs(v.reduce((sum,p,i)=>{let q=v[(i+1)%v.length];return sum+(p[0]-x)*(q[1]-y)-(p[1]-y)*(q[0]-x)},0)/2)}
+function signedArea(v){const [x,y]=v[0];return v.reduce((sum,p,i)=>{let q=v[(i+1)%v.length];return sum+(p[0]-x)*(q[1]-y)-(p[1]-y)*(q[0]-x)},0)/2}
+function validRing(v){if(v.length<3||areaOf(v)<.0001)return false;for(let i=0;i<v.length;i++){if(dist(v[i],v[(i+1)%v.length])<.00001)return false;for(let j=i+1;j<v.length;j++){if(j===i+1||(i===0&&j===v.length-1))continue;if(intersects(v[i],v[(i+1)%v.length],v[j],v[(j+1)%v.length]))return false}}return true}
+// Conservative: reject touching as well as overlapping crowns in this first version.
+function overlaps(a,b){for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)if(intersects(a[i],a[(i+1)%a.length],b[j],b[(j+1)%b.length]))return true;return contains(a[0],b)>=0||contains(b[0],a)>=0}
+function distanceToSegment(p,a,b){let dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/den)):0;return dist(p,[a[0]+t*dx,a[1]+t*dy])}
+function watershedFor(p){for(let [name,rings] of Object.entries(areas))if(rings.some(r=>contains(p,r)>=0))return name;return null}
+function boundary(p,n=720){return p.ring||Array.from({length:n},(_,i)=>[p.center[0]+p.radius*Math.cos(i*2*Math.PI/n),p.center[1]+p.radius*Math.sin(i*2*Math.PI/n)])}
+function size(p){return p.ring?areaOf(p.ring):Math.PI*p.radius**2}
+function bounds(v){let xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
+function mid(v){let [a,b,c,d]=bounds(v);return [(a+b)/2,(c+d)/2]}
+function extent(p){return p.ring?Math.max(...p.ring.map(a=>dist(a,p.center))):p.radius}
+function inside(q,p){return p.ring?contains(q,p.ring)>=0:dist(q,p.center)<=p.radius}
+function basin(p){
+ let v=p.ring,r=p.radius,c=p.center
+ if(v){if(!Array.isArray(v)||v.length>2000||!validRing(v)||!Number.isFinite(areaOf(v))||dist(mid(v),c)>.001)return null}
+ else if(!Number.isFinite(r)||r<=0||r>4000)return null
+ let hits=[]
+ for(let [name,rs] of Object.entries(areas))for(let t of rs){
+ if(contains(v?v[0]:c,t)!==1)continue
+ let ok=(v?v.every((a,i)=>contains(a,t)===1&&!t.some((b,j)=>intersects(a,v[(i+1)%v.length],b,t[(j+1)%t.length]))):contains(c,t)===1&&t.every((a,i)=>distanceToSegment(c,a,t[(i+1)%t.length])>=r))
+ if(ok)hits.push([areaOf(t),name])
+ }
+ return hits.sort((a,b)=>a[0]-b[0])[0]?.[1]||null
+}
+function lonlat(p){let x=(p[0]-709500)/1000,y=(p[1]-4330800)/1000;return C.map(row=>+row.reduce((a,b,i)=>a+b*[1,x,y,x*x,y*y,x*y,x**3,y**3,x*x*y,x*y*y][i],0).toFixed(9))}
+function zoom(f,x=0,y=0){let n=Math.max(.025,Math.min(50,m*f));X+=x*(m-n);Y-=y*(m-n);m=n;refresh()}
+function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
+const years=[1939,1962,1978,2019,2021], colors=['#ffdc54','#fc88b6','#69ebff','#8df886','#ff9961'],pc=polygonClipping, key='konza-v3-',copy=structuredClone.bind(globalThis)
+const blank=()=>({version:3,years:[...years],year:2019,index:-1,plots:[]}), empty=()=>({status:'open',polys:[],notes:'',v:[],type:'sh',memo:'',method:'point',device:''})
+let observer='',session='',started=false;let db=blank(),plot,o,baseline,dirty=false,mode='pan',analysis=false,selected=-1,vertex=-1,historyBack=[],future=[],overlay=new Set(),failedSave=false
+const panes=[...document.querySelectorAll('section')].map((s,i)=>({s,c:s.querySelector('canvas'),sel:i?$('refyear'):{value:2019}}))
+for(let y of years)$('refyear').add(new Option(y,y))
+$('refyear').value=1962
+function msg(t,b=false){$('hint').textContent=t;$('hint').classList.toggle('bad',b);$('notice').textContent=b?t:''}
+function ask(title,content,choices,act){
+ $('form').innerHTML='<h2>'+title+'</h2>'+content+'<div class=grid>'+choices.map((x,i)=>'<button value="'+i+'" class="'+(i?'':'primary')+'">'+x+'</button>').join('')+'</div>'
+ $('form').onsubmit=e=>{e.preventDefault();let i=+e.submitter.value;$('modal').close();act?.(i)}
+ $('modal').showModal()
+}
+$('pen').onchange=()=>msg(info())
+$('drop').onclick=()=>ask('Remove plot '+(db.index+1)+'?', '<p>This removes this location and its traces for every year. Remaining rows will be renumbered. Their permanent plot IDs stay the same.</p>', ['Keep plot','Remove for all years'],i=>{
+ if(i!==1)return
+ db.plots.splice(db.index,1);switchTo(Math.min(db.index,db.plots.length-1),db.year,true)
+ if(!plot)overview()
+})
+function record(){if(plot)plot.obs[db.year]=o}
+function persist(){record();try{localStorage.setItem(key+observer,JSON.stringify(db));failedSave=false;$('autosave').textContent='Browser copy · Downloads require public sharing'}catch{failedSave=true;$('autosave').textContent='Browser storage unavailable. Use Save draft.'}}
+function guard(fn){
+ if(!dirty)return fn()
+ ask('Save changes to this plot?','<p>Plot '+(db.index+1)+' · '+db.year+'. A draft keeps unfinished outlines. Discard restores the last saved version.</p>',['Keep locally and continue','Discard changes','Stay here'],i=>{
+ if(i===2)return
+ if(i===1){o=copy(baseline);historyBack=[];future=[];selected=vertex=-1;mode='pan'}
+ record();baseline=copy(o);dirty=false;persist();fn();ui()
+ })
+}
+function switchTo(i,y,center=false){
+ db.index=i;db.year=y;plot=db.plots[i];o=plot?.obs[y]||empty();baseline=copy(o);dirty=false;selected=vertex=-1;historyBack=[];future=[];mode='pan';panes[0].sel.value=y
+ if(+$('refyear').value===y)$('refyear').value=years.find(a=>a!==y)
+ if(!analysis)overlay=new Set([y]);if(o.v.length)mode='point';if(center&&plot)focusPlot();persist();ui()
+}
+function touch(){o.status='draft';o.modified=stamp();o.started ||=o.modified;dirty=true;persist()}
+function before(){historyBack.push(copy(o));if(historyBack.length>80)historyBack.shift();future=[]}
+function step(from,to){if(!from.length)return;to.push(copy(o));o=from.pop();selected=vertex=-1;mode=o.v.length?o.method:'pan';touch();ui()}
+function ready(p){return p&&db.years.every(y=>['done','zero','unclear'].includes(p.obs[y]?.status))}
+function clip(r,p=plot){return pc.intersection([r],[boundary(p)])}
+function area(g){return g.reduce((a,r)=>a+areaOf(r[0])-r.slice(1).reduce((s,h)=>s+areaOf(h),0),0)}
+function stats(p,a){
+ let gs=a.polys.map(c=>clip(c.ring,p)),flags=new Set()
+ for(let i=0;i<gs.length;i++)for(let j=0;j<i;j++)if(a.polys[i].type!==a.polys[j].type&&area(pc.intersection(gs[i],gs[j]))>1e-7){flags.add(i);flags.add(j)}
+ let total=gs.length?area(pc.union(...gs)):0
+ return {gs,flags,total,pct:a.status==='unclear'?null:Math.min(100,100*total/size(p))}
+}
+function check(v){if(!validRing(v))return 'Use at least three points with no crossing edges. Undo or move a point to correct the outline.'
+ try{if(area(clip(v))<1e-6)return 'The outline must include part of the plot.'}catch{return 'Could not clip this outline. Please adjust its edges.'}}
+function complete(){
+ let err=check(o.v);if(err)return msg(err,true)
+ before();o.polys.push({id:uid(),ring:o.v,type:o.type,notes:o.memo,date:stamp(),modified:stamp(),method:o.method,device:o.device,raw:o.raw||null});o.v=[];o.memo='';o.raw=null;touch();ui()
+}
+function finish(status){
+ if(o.v.length)return msg('Finish or cancel the open polygon first.',true)
+ for(let c of o.polys){let e=check(c.ring);if(e)return msg(e,true)}
+ let flags=stats(plot,o).flags
+ function commit(){o.status=status;o.finished=stamp();o.started ||=o.finished;o.modified=o.finished;baseline=copy(o);dirty=false;persist();switchTo(db.index,db.year);msg('Saved. Select another year or plot, or add a new plot.')}
+ if(flags.size)ask('Review overlapping types','<p>Polygons '+[...flags].map(i=>i+1).join(', ')+' overlap across vegetation types. The shared area will count once.</p>',['Review outlines','Finish and flag overlap'],i=>{if(i===1)commit()})
+ else commit()
+}
+const locked=()=>['done','zero','unclear'].includes(o.status)
+function info(){
+ if(analysis)return 'Read only · Select years to overlay their outlines on the working image.'
+ if(mode==='place')return custom?'Tap plot corners, then choose Finish boundary. Drag to pan.':'Tap a center. The entire circle must fit in one watershed.'
+ if(!plot)return 'Zoom to a watershed and choose + Plot.'
+ if(mode==='edit')return 'Select a polygon. Drag a point to move it, tap an edge to add one, or select a point to remove it.'
+ if(locked())return 'Saved and locked · Choose another year or unlock this record to revise it.'
+ if($('pen').checked&&mode!=='pan')return 'Pen mode · Use the pen to place points, trace or edit. Use fingers to pan and zoom.'
+ if(mode==='free')return 'Draw with one finger or pen. Lift to close. Use two fingers to pan or zoom.'
+ if(mode==='point')return 'Tap around the crown, even beyond the plot. Tap the first point to close or use Finish polygon.'
+ return 'Drag to pan · Choose Points or Freehand to trace. Pinch or scroll to zoom.'
+}
+function ui(){for(let id of ['trace','analysis','yearsBtn','pan','years','matrix','jump','open','fresh','save','export'])$(id).inert=mode==='place';
+ let can=!!plot&&!analysis&&!locked()&&mode!=='place',edit=mode==='edit',n=o.polys.length
+ $('drop').hidden=!plot||analysis||mode==='place'
+ $('stylus').hidden=analysis
+ $('resizePlot').hidden=!plot||!!plot.ring||analysis||mode==='place'
+ $('shapeInfo').textContent=plot?basin(plot)+' · '+(plot.ring?'Polygon':plot.radius+' m radius')+' · '+size(plot).toFixed(1)+' m²':''
+ $('title').textContent=(plot?'Plot '+(db.index+1):'Start a plot')+' · '+db.year
+ $('years').innerHTML=db.years.map(y=>'<button class="'+(db.year===y?'on':'')+'">'+y+'</button>').join('')
+ for(let b of $('years').children)b.onclick=()=>guard(()=>switchTo(db.index,+b.textContent))
+ $('analysis').disabled=!ready(plot);$('analysis').title='Finish all sampling years for the current plot to view results'
+ $('trace').className=analysis?'':'on';$('analysis').className=analysis?'on':''
+ $('add').hidden=$('yearsBtn').hidden=analysis;$('add').textContent=mode==='place'?'Cancel':'+ Plot'
+ for(let id of ['pan','point','free','closePoly','undo','redo']){$(id).hidden=analysis;$(id).classList.toggle('on',mode===id)}
+ $('point').disabled=$('free').disabled=!can;$('closePoly').disabled=!can||o.v.length<3
+ $('undo').disabled=!can||!historyBack.length;$('redo').disabled=!can||!future.length
+ $('free').disabled ||=o.v.length>0
+ panes[0].c.classList.toggle('active',mode!=='pan')
+ $('matrix').innerHTML=db.plots.length?'<table><tr><th>Plot</th>'+db.years.map(y=>'<th>'+y+'</th>').join('')+'</tr>'+db.plots.map((p,i)=>'<tr><th>'+(i+1)+'</th>'+db.years.map(y=>{
+ let a=p.obs[y]?.status||'open';return '<td><button aria-label="Plot '+(i+1)+' '+y+' '+a+'" data-i="'+i+'" data-y="'+y+'" class="'+(i===db.index&&y===db.year?'on':a==='open'?'':a==='draft'?'draft':'done')+'" '+(analysis&&!ready(p)?'disabled':'')+'>'+({open:'–',done:'✓',zero:'✓',unclear:'?',draft:'•'})[a]+'</button></td>'}).join('')+'</tr>').join('')+'</table>':'<p class=soft>Your plots will appear here. Each row keeps the same location across years.</p>'
+ for(let b of $('matrix').querySelectorAll('button'))b.onclick=()=>guard(()=>switchTo(+b.dataset.i,+b.dataset.y,true))
+ $('status').textContent=analysis?'Read-only comparison':ready(plot)?'Analysis available': 'Finish all selected years to unlock analysis.'
+ $('source').textContent=(db.year<1980?'USDA historical mosaic':'USDA NAIP')+' · '+layers[db.year][2].toFixed(2)+' m pixels · NAD83 / UTM 14N'
+ let w=$('work');w.className='';w.style.display='grid';w.style.gap='10px'
+ if(analysis){
+ w.innerHTML='<p class=soft>Check years to overlay clipped outlines. The buttons above change the background image.</p><h3>Woody cover</h3>'+db.years.map((y,i)=>{
+ let a=plot.obs[y],s=stats(plot,a)
+ return '<label><input type=checkbox value="'+y+'" '+(overlay.has(y)?'checked':'')+'><span class=key style="background:'+colors[years.indexOf(y)]+'"></span>'+y+'<strong class=push>'+(s.pct===null?'Unclear':s.pct.toFixed(1)+'%')+'</strong></label><div class=bar><i style="width:'+(s.pct||0)+'%"></i></div>'+(s.flags.size?'<small>Mixed types overlap · review flagged</small>':'')
+ }).join('')+'<small>Includes uncertain woody plants. Overlap counts once. Outlines are clipped to the plot boundary.</small>'
+ for(let b of w.querySelectorAll('input'))b.onchange=()=>{overlay[b.checked?'add':'delete'](+b.value);refresh()}
+ }else if(!plot||mode==='place'){
+ w.innerHTML=mode!=='place'?'<p>Select a watershed or zoom in. Set a radius or draw the plot boundary yourself.</p><button class=primary id=start>Place first plot</button>':custom?'<p>Plot boundary · '+corners.length+' vertices</p><button id=back>Undo corner</button><button class=primary id=finishBoundary>Finish boundary</button>':'<p>Place a circle with radius '+radius+' m.</p>'
+ if($('start'))$('start').onclick=()=>$('add').click()
+ if($('back')){$('back').onclick=()=>{corners.pop();ui()};$('finishBoundary').disabled=corners.length<3;$('finishBoundary').onclick=()=>addPlot({ring:copy(corners),center:mid(corners)})}
+ }else if(locked()){
+ w.innerHTML='<p>'+({done:'Tracing complete',zero:'No woody plants',unclear:'Image unclear'})[o.status]+' · Locked</p><p id=noteText class=soft></p><button id=unlock>Unlock this plot-year</button>';$('noteText').textContent=o.notes
+ $('unlock').onclick=()=>{before();touch();mode=n?'edit':'point';ui()}
+ }else{
+ let target=edit?o.polys[selected]:o
+ w.innerHTML='<div class="row spread"><button class="'+(edit?'on':'')+'" id=edit '+(!n||o.v.length?'disabled':'')+'>'+(edit?'Lock polygons':'Edit polygons')+'</button>'+(o.v.length?'<button id=cancel>Cancel outline</button>':'')+'</div>'+
+ (edit?'<div id=polylist>'+o.polys.map((c,i)=>'<button data-id="'+i+'" class="'+(i===selected?'on':'')+'"><span class=key style="background:'+palette[c.type]+'"></span>'+(i+1)+' · '+labels[c.type]+'</button>').join('')+'</div>':'')+
+ (target?'<label>'+(edit?'Selected':'New polygon')+'<select id=kind class=push>'+Object.keys(labels).map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('')+'</select></label><textarea id=memo rows=1 aria-label="Polygon notes" placeholder="Polygon notes (optional)"></textarea>'+(edit?'<div class=row><button id=remove>Remove point</button><button id=del>Delete polygon</button></div>':''):'<small>Select an outline to change its points, type or notes.</small>')+
+ '<textarea rows=1 id=notes placeholder="Plot notes for this year" aria-label="Plot notes"></textarea>'+
+ (n?'<button class=primary id=done>Finish plot for '+db.year+'</button>':'<button id=zero>No woody plants visible</button><button id=unclear>Image too unclear to trace</button>')+
+ '<small>'+Object.keys(labels).map(k=>'<span class=key style="background:'+palette[k]+'"></span>'+labels[k]).join(' &nbsp; ')+'</small>'
+ $('edit').onclick=()=>setMode(edit?'pan':'edit')
+ if($('cancel'))$('cancel').onclick=()=>{before();o.v=[];o.raw=null;touch();ui()}
+ if(edit)for(let b of $('polylist').children)b.onclick=()=>{selected=+b.dataset.id;vertex=-1;ui()}
+ if(target){
+ $('kind').value=target.type;$('kind').onchange=e=>{before();target.type=e.target.value;if(edit)target.modified=stamp();touch();ui()}
+ bindNote('memo',target,edit?'notes':'memo')
+ if(edit){
+ $('remove').disabled=vertex<0||target.ring.length<=3
+ $('remove').onclick=()=>{let v=copy(target.ring);v.splice(vertex,1);replaceRing(v)}
+ $('del').onclick=()=>ask('Delete selected polygon?','',['Delete','Cancel'],i=>{if(!i){before();o.polys.splice(selected,1);selected=vertex=-1;if(!o.polys.length)mode='pan';touch();ui()}})
+ }}
+ bindNote('notes',o,'notes')
+ for(let id of ['done','zero','unclear'])if($(id)){$(id).disabled=!!o.v.length;$(id).onclick=()=>finish(id)}
+ }
+ msg(info());refresh()
+}
+function bindNote(id,a,k){let b=$(id);b.value=a[k];b.onfocus=()=>{b.dataset.start='1'};b.oninput=()=>{if(b.dataset.start){before();b.dataset.start=''}a[k]=b.value;a.modified=stamp();touch();$('undo').disabled=false;$('redo').disabled=true}}
+function replaceRing(v){let err=check(v);if(err){refresh();return msg(err,true)}before();let c=o.polys[selected];c.ring=v;c.modified=stamp();vertex=-1;touch();ui()}
+function setMode(a){mode=a;selected=vertex=-1;ui()}
+let clippedCache=new WeakMap()
+let stroke=null,moving=null,lens=null
+const screen=(p,c)=>[c.clientWidth/2+(p[0]-X)/m,c.clientHeight/2+(Y-p[1])/m],world=([x,y],c)=>[X+(x-c.clientWidth/2)*m,Y-(y-c.clientHeight/2)*m]
+function focusPlot(){if(!plot)return overview();[X,Y]=plot.center;let c=panes[0].c;m=2.75*extent(plot)/Math.max(120,Math.min(c.clientWidth,c.clientHeight));refresh()}
+function fit([a,b,c,d]){X=(a+b)/2;Y=(c+d)/2;let el=panes[0].c;m=Math.max((b-a)/el.clientWidth,(d-c)/el.clientHeight)*1.1;refresh()}
+function overview(){$('jump').value='';fit(box)}
+for(let name of Object.keys(areas).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})))$('jump').add(new Option(name,name))
+$('jump').onchange=e=>fit(e.target.value?bounds(areas[e.target.value].flat()):box)
+let custom=false,corners=[],radius=20
+$('resizePlot').onclick=()=>guard(()=>{
+ ask('Change radius','<label>Radius in metres<input id=newradius type=number required min=0.01 max=4000 step=any value="'+plot.radius+'"></label><p>Applies to every year. All completed records will reopen for review. Original traced outlines are retained.</p>',['Change radius','Cancel'],i=>{
+ if(i)return
+ let q={...plot,radius:+$('newradius').value}
+ if(q.radius===plot.radius)return
+ if(!basin(q))return msg('The new plot must fit inside one watershed.',true)
+ if(Object.values(plot.obs).some(a=>a.polys.some(c=>!area(clip(c.ring,q)))))return msg('This change would exclude a whole crown. Create a separate plot instead.',true)
+ plot.radius=q.radius
+ for(let a of Object.values(plot.obs)){a.status='draft';a.finished=null;a.modified=stamp()}
+ switchTo(db.index,db.year,true)
+ })
+ $('form').lastElementChild.lastElementChild.formNoValidate=true
+})
+function addPlot(q){
+ if(!basin(q))return msg('Keep the entire plot inside a single watershed and avoid crossing edges.',true)
+ if(db.plots.some(a=>dist(q.center,a.center)<.1))return msg('This center is already in use.',true)
+ db.plots.push({...q,id:uid(),obs:{}});corners=[];switchTo(db.plots.length-1,db.year,true);setMode('point')
+}
+function draw(){
+ frame=0
+ X=Math.max(box[0],Math.min(box[1],X));Y=Math.max(box[2],Math.min(box[3],Y))
+ const visible=new Set()
+ for(let {c,sel,q} of panes){
+ let w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;if(!w)continue
+ let W=Math.round(w*d),H=Math.round(h*d);if(c.width!=W||c.height!=H){c.width=W;c.height=H}
+ let ctx=c.getContext('2d'),year=sel.value,[nx,ny,r,west,north,keys]=layers[year],mag=r*d/m
+ let l=Math.max(0,Math.min(5,Math.floor(Math.log2(1/mag)+1e-8))),p=r*2**l,sz=512*p,unit=d/m
+ ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=$('smooth').checked||mag<.99999
+ let originX=W/2+(west-X)*unit,originY=H/2+(Y-north)*unit
+ let count=0,failed=false,pending=false
+ for(let k of keys[l]){
+ let [i,j]=k.split('_').map(Number),a=Math.round(originX+i*sz*unit),b=Math.round(originY+j*sz*unit)
+ if(a>=W||b>=H||a+sz*unit<0||b+sz*unit<0)continue
+ let url=year+'/'+l+'/'+k+'.webp';visible.add(url);count++
+ let t=cache.get(url)
+ if(!t){t=new Image();cache.set(url,t);loadTile(t,url,refresh)}
+ if(t.busy||!t.complete){pending=true;continue}if(!t.naturalWidth){failed=true;continue}
+ ctx.drawImage(t,a,b,Math.round(originX+(512*i+t.width)*p*unit)-a,Math.round(originY+(512*j+t.height)*p*unit)-b)
+ }
+ if($('lines').checked){
+ ctx.beginPath()
+ for(let ps of Object.values(areas))for(let ring of ps)ring.forEach(([ex,ey],i)=>ctx[i?'lineTo':'moveTo'](W/2+(ex-X)*unit,H/2+(Y-ey)*unit))
+ ctx.lineWidth=3*d;ctx.strokeStyle='#0007';ctx.stroke();ctx.lineWidth=1.45*d;ctx.strokeStyle='#fff6bf';ctx.stroke()
+ }
+
+ let pane=panes.find(p=>p.c===c),main=pane===panes[0]
+ ctx.save();ctx.scale(d,d)
+ function line(v,color,closed=true,points=false){
+ ctx.beginPath();v.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...screen(p,c)));if(closed)ctx.closePath()
+ ctx.lineWidth=3.8;ctx.strokeStyle='#1118';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()
+ if(closed){ctx.fillStyle=color+'26';ctx.fill()}
+ if(points)v.forEach((p,i)=>{ctx.beginPath();ctx.arc(...screen(p,c),i===vertex?6:i===0?5:3.7,0,7);ctx.fillStyle=i===vertex?'#ff6a38':'white';ctx.fill();ctx.strokeStyle='#213932';ctx.lineWidth=1.4;ctx.stroke()})
+ }
+ for(let p of db.plots){
+ let [a,b]=screen(p.center,c),r=extent(p)/m,active=p===plot
+ if(a+r<0||b+r<0||a-r>w||b-r>h)continue
+ if(main){
+ if(analysis&&active){for(let y of overlay)for(let poly of p.obs[y].polys){if(!clippedCache.has(poly))clippedCache.set(poly,clip(poly.ring,p));for(let g of clippedCache.get(poly))line(g[0],colors[years.indexOf(y)])}}
+ else if(!analysis){let rec=p.obs[db.year]
+ rec?.polys.forEach((poly,i)=>{let sel=active&&mode==='edit'&&selected===i
+ ctx.globalAlpha=active?1:.66;line(sel&&moving?moving:poly.ring,palette[poly.type],true,sel);ctx.globalAlpha=1})
+ if(active&&o.v.length)line(o.v,palette[o.type],false,true)
+ if(active&&stroke)line(stroke,palette[o.type],false)
+ }}
+ ctx.beginPath();if(p.ring){p.ring.forEach((q,i)=>ctx[i?"lineTo":"moveTo"](...screen(q,c)));ctx.closePath()}else ctx.arc(a,b,r,0,7);ctx.lineWidth=4;ctx.strokeStyle='#10272099';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle=active?'white':'#ffe3a1';ctx.stroke()
+ ctx.font='bold 13px system-ui';ctx.fillStyle='#123c34';ctx.fillRect(a-15,b-r-12,30,22);ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(db.plots.indexOf(p)+1,a,b-r+4)
+ }
+ if(mode==='place'&&custom&&corners.length)line(corners,'#ffdc54',false,true)
+ if(main&&lens&&w>260&&h>250){let [a,b]=lens,x=a>w/2?72:w-72,y=h-85
+ ctx.save();ctx.beginPath();ctx.arc(x,y,56,0,7);ctx.clip();ctx.drawImage(c,(a-28)*d,(b-28)*d,56*d,56*d,x-56,y-56,112,112);ctx.strokeStyle='white';ctx.lineWidth=5;ctx.stroke();ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#fe652a';ctx.fill();ctx.restore()}
+ ctx.restore()
+ pane.s.querySelector('.badge').textContent=year+(main?'':' · Reference')+(failed?' · Image error':pending?' · Loading…':!count?' · Outside image':'')
+ let bar=[.5,1,2,5,10,20,50,100,200,500,1000].filter(v=>v<=m*Math.min(w*.27,115)).pop()||.5
+ pane.s.querySelector('.scale').innerHTML=bar+' m<i style="width:'+bar/m+'px"></i>'
+ }
+ if(cache.size>100)for(let k of cache.keys())if(!visible.has(k))cache.delete(k)
+}
+function simplify(v,tol){
+ if(v.length<=2)return v
+ let max=tol,k=0
+ for(let i=1;i<v.length-1;i++){let d=distanceToSegment(v[i],v[0],v.at(-1));if(d>max){max=d;k=i}}
+ return k?[...simplify(v.slice(0,k+1),tol).slice(0,-1),...simplify(v.slice(k),tol)]:[v[0],v.at(-1)]
+}
+function tap(p,device){
+ if(mode==='place'){
+ if(custom){if(corners.length>=2000)return msg('Maximum 2000 corners.',true);corners.push(p);ui()}else addPlot({center:p,radius})
+ return}
+ if(mode==='pan'){let i=db.plots.findIndex(a=>inside(p,a));if(i>=0&&db.index!==i&&(!analysis||ready(db.plots[i])))guard(()=>switchTo(i,db.year,true));return}
+ if(mode==='point'){
+ if(o.v.length>=3&&dist(p,o.v[0])<m*(device==='touch'?13:7))return complete()
+ if(o.v.length&&dist(p,o.v.at(-1))<m*2)return
+ before();if(!o.v.length){o.device=device;o.method='point';o.raw=null}o.v.push(p);touch();ui();return
+ }
+ if(mode==='edit'){
+ let v=o.polys[selected]?.ring
+ if(v){let k=v.findIndex((a,i)=>distanceToSegment(p,a,v[(i+1)%v.length])<m*8)
+ if(k>=0){let r=copy(v);r.splice(k+1,0,p);return replaceRing(r)}}
+ selected=o.polys.findLastIndex(a=>contains(p,a.ring)>=0);vertex=-1;ui()
+ }}
+for(let {c} of panes){
+ let main=c===panes[0].c,ptr=new Map(),g=null,pinch=null,blocked=false
+ const xy=e=>{let a=c.getBoundingClientRect();return [e.clientX-a.left,e.clientY-a.top]}
+ function pair(){let [a,b]=ptr.values();return {mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],len:Math.max(1,dist(a,b))}}
+ c.oncontextmenu=e=>e.preventDefault()
+ c.onwheel=e=>{e.preventDefault();let [x,y]=xy(e);zoom(Math.exp(Math.max(-1,Math.min(1,e.deltaY*.002))),x-c.clientWidth/2,y-c.clientHeight/2)}
+ c.onpointerdown=e=>{
+ if(e.button!==0||g?.device==='pen'&&e.pointerType==='touch')return
+ c.setPointerCapture(e.pointerId);let a=xy(e),p=world(a,c);ptr.set(e.pointerId,a)
+ if(ptr.size>1){blocked=true;pinch=pair();g=stroke=lens=moving=null;refresh();return}
+ let tool=main&&!(mode!=='place'&&e.pointerType==='touch'&&$('pen').checked)?mode:'pan'
+ g={a,p,x:X,y:Y,device:e.pointerType,tool,drag:false}
+ if(tool==='free')stroke=[p]
+ if(tool==='edit'&&selected>=0){let v=o.polys[selected].ring,k=-1,best=(e.pointerType==='touch'?18:10)*m
+ v.forEach((u,i)=>{if(dist(u,p)<best){k=i;best=dist(u,p)}})
+ if(k>=0){vertex=k;moving=copy(v)}}
+ if((stroke||moving||tool==='point')&&e.pointerType==='touch')lens=a
+ refresh()
+ }
+ c.onpointermove=e=>{
+ if(!ptr.has(e.pointerId))return
+ let a=xy(e);ptr.set(e.pointerId,a)
+ if(blocked){if(ptr.size===2){let q=pair(),[x,y]=pinch.mid;zoom(pinch.len/q.len,x-c.clientWidth/2,y-c.clientHeight/2);X+=(x-q.mid[0])*m;Y-=(y-q.mid[1])*m;pinch=q;refresh()}return}
+ if(!g)return
+ if(dist(a,g.a)>4)g.drag=true
+ let p=world(a,c);if(lens)lens=a
+ if(stroke){if(dist(stroke.at(-1),p)>=1.5*m)stroke.push(p)}
+ else if(moving)moving[vertex]=p
+ else if(g.drag&&!(g.tool==='point'&&g.device==='touch')){X=g.x+(g.a[0]-a[0])*m;Y=g.y+(a[1]-g.a[1])*m}
+ refresh()
+ }
+ c.onpointerup=c.onpointercancel=e=>{
+ if(!ptr.delete(e.pointerId))return
+ let h=g,v=stroke,r=moving;g=stroke=moving=lens=null;refresh()
+ if(blocked||!h||e.type==='pointercancel'){if(!ptr.size)blocked=false;return}
+ let p=world(xy(e),c)
+ if(v){if(v.length<3)return msg('Drag around a crown to trace it.')
+ let q=simplify(v,Math.min(.12,m*1.7));if(dist(q[0],q.at(-1))<m*3)q.pop()
+ let err=check(q);if(err)return msg('Outline not saved. Draw a loop without crossing its edges.',true)
+ before();o.raw=v;o.v=q;o.method='free';o.device=e.pointerType;complete();historyBack.pop();return}
+ if(r){if(h.drag)replaceRing(r);else ui();return}
+ if(main&&!(mode!=='place'&&e.pointerType==='touch'&&$('pen').checked)&&(!h.drag||h.tool==='point'&&h.device==='touch'))tap(p,e.pointerType)
+ }
+}
+for(let id of ['point','free','pan'])$(id).onclick=()=>setMode(id)
+$('add').onclick=()=>guard(()=>{
+ if(mode==='place'){corners=[];return setMode('pan')}
+ ask('New plot','<label>Shape<select id=shape><option>Circle</option><option>Polygon</option></select></label><label id=rr>Radius in metres<input required type=number min=0.01 max=4000 step=any id=rad value="'+radius+'"></label><p>The boundary stays fixed across years. To change a boundary after placement, create a new plot.</p>',['Place plot','Cancel'],i=>{if(i)return;custom=$('shape').value==='Polygon';if(!custom)radius=+$('rad').value;corners=[];setMode('place')})
+ $('shape').onchange=()=>{$('rr').hidden=$('rad').disabled=$('shape').value==='Polygon'}
+ $('form').lastElementChild.lastElementChild.formNoValidate=true
+})
+$('undo').onclick=()=>step(historyBack,future);$('redo').onclick=()=>step(future,historyBack)
+$('closePoly').onclick=complete
+$('plus').onclick=()=>zoom(.65);$('minus').onclick=()=>zoom(1/.65);$('home').onclick=overview;$('fit').onclick=focusPlot
+$('lines').onchange=$('smooth').onchange=$('refyear').onchange=refresh
+$('compare').onclick=()=>{let show=panes[1].s.hidden;panes[1].s.hidden=$('refyear').hidden=!show;$('maps').classList.toggle('split',show);$('compare').classList.toggle('on',show);refresh()}
+$('analysis').onclick=()=>{analysis=true;clippedCache=new WeakMap();overlay=new Set([db.year]);setMode('pan')}
+$('trace').onclick=()=>{analysis=false;setMode('pan')}
+document.onkeydown=e=>{if($('modal').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
+ if(e.key==='Escape'&&mode!=='pan')setMode('pan')}
+new ResizeObserver(refresh).observe($('maps'))
+function say(t){$('receipt').textContent=t}
+
+let inflight=false,previousURL
+function deliver(blob,name){
+ if(previousURL)URL.revokeObjectURL(previousURL)
+ let a=document.createElement('a')
+ a.href=previousURL=URL.createObjectURL(blob);a.download=name;a.textContent='Download again'
+ $('receipt').append(' · ',a);a.click()
+}
+function saveDraft(){return consentSave('draft')}
+function consentSave(kind){
+ record()
+ if(inflight)return Promise.resolve(false)
+ if(!db.plots.length){msg('Add a plot first.',true);return Promise.resolve(false)}
+ const final=kind==='final',data=copy(db)
+ if(final&&!db.plots.every(ready)){msg('Complete every plot and selected year. Save draft keeps unfinished work.',true);return Promise.resolve(false)}
+ return new Promise(resolve=>{
+ ask('Publish this '+(final?'project':'draft')+' and download?', '<p><b>Anyone can read this copy.</b> Your observer code, exact locations, polygons, notes, unfinished work and dates will be public through the lab’s submission service and its public <a href="https://github.com/zaratajczak/grassland-resilience-lab" target="_blank" rel="noopener">GitHub repository</a>. Copies may remain in Git history even after deletion.</p><p>Remove names and sensitive information first. Cancel to keep editing on this device without sharing or downloading.</p><p>Your download will be '+(final?'a ZIP with cover CSVs, shapefiles, KML, KMZ, GeoJSON and project JSON.':'a resumable JSON file.')+'</p>',['Cancel','I agree · Publish and download'],async i=>{
+ if(i!==1||inflight){resolve(false);return}
+ inflight=true;$('save').disabled=$('export').disabled=true
+ say('Saving public copy…')
+ try{
+ const prepared=final?results(data,observer,session):null; const blob=final?new Blob([prepared.pack()],{type:'application/zip'}):new Blob([JSON.stringify(data)],{type:'application/json'})
+ const res=await fetch('https://konza-pilot-7c4b93e2.thrivingtune2.chatgpt.site/save',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,observer,project:data,permission:'public-github-and-download-v1'}),signal:AbortSignal.timeout(45000)})
+ if(!res.ok)throw Error('HTTP '+res.status)
+ let {id}=await res.json()
+ if(!id)throw Error('Missing receipt')
+ say('Public copy saved · GitHub sync pending · '+id.slice(0,8))
+ deliver(blob,'Konza-'+observer+'-'+id.slice(0,8)+(final?'.zip':'.json'))
+ if(JSON.stringify(data)===JSON.stringify(db)){baseline=copy(o);dirty=false}
+ resolve(true)
+ }catch(e){say('Could not confirm save. Check the connection and retry. '+e.message);resolve(false)}
+ finally{inflight=false;$('save').disabled=false;$('export').disabled=false;ui()}
+ })
+ })
+}
+$('save').onclick=saveDraft
+$('export').onclick=()=>consentSave('final')
+function validate(d){if(d.version===2){d.version=3;for(let p of d.plots)p.radius=20}
+ function point(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)}
+ if(d.version!==3||!Array.isArray(d.plots)||!Array.isArray(d.years)||!d.years.includes(d.year)||!d.years.every(y=>years.includes(y))||new Set(d.years).size!==d.years.length||!Number.isInteger(d.index)||(d.plots.length?!d.plots[d.index]:d.index!==-1))throw Error()
+ for(let p of d.plots){
+ if(!point(p.center)||(p.ring&&(!Array.isArray(p.ring)||!p.ring.every(point)))||!basin(p)||typeof p.id!=='string')throw Error()
+ for(let [y,a] of Object.entries(p.obs)){
+ if(!d.years.includes(+y)||!['open','draft','done','zero','unclear'].includes(a.status)||!Object.hasOwn(labels,a.type)||!a.v.every(point)||!Array.isArray(a.polys)||typeof a.notes!=='string'||typeof a.memo!=='string')throw Error()
+ if(a.status==='done'&&!a.polys.length||['zero','unclear'].includes(a.status)&&a.polys.length||a.v.length&&a.status!=='draft')throw Error()
+ for(let c of a.polys)if(!Object.hasOwn(labels,c.type)||!c.ring.every(point)||c.ring.length>5000||!validRing(c.ring)||!area(clip(c.ring,p)))throw Error()
+ }}
+ return d
+}
+function load(d){db=d;analysis=false;switchTo(d.index,d.year,true);if(!plot)overview();if(o.v.length)setMode('point')}
+function replace(fn){if(!db.plots.length)return fn();ask('Replace this browser project?','<p>Save a portable copy first to keep the current plots.</p>',['Review public save','Replace without saving a copy','Cancel'],i=>{if(i===2)return;if(!i){saveDraft().then(ok=>{if(ok)fn()});return}fn()})}
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{let parsed=JSON.parse(await f.text());let d=validate(parsed.project??parsed);replace(()=>load(d))}catch{msg('Could not read this project. Choose a Konza project JSON saved by this version.',true)}}
+$('fresh').onclick=()=>replace(()=>{load(blank());$('yearsBtn').click()})
+$('yearsBtn').onclick=()=>guard(()=>ask('Sampling years','<p>Results unlock once a plot has a finished record for each selected year. Years with work are kept.</p>'+years.map(y=>'<label><input type=checkbox value="'+y+'" '+(db.years.includes(y)?'checked':'')+' '+(db.plots.some(p=>p.obs[y]&&p.obs[y].status!=='open')?'disabled':'')+'>'+y+'</label>').join(''),['Apply years','Cancel'],i=>{
+ if(i)return;let ys=[...$('form').querySelectorAll('input:checked')].map(b=>+b.value);if(!ys.length)return msg('Choose at least one sampling year.',true)
+ for(let p of db.plots)for(let y of db.years)if(!ys.includes(y))delete p.obs[y]
+ db.years=ys;switchTo(db.index,ys.includes(db.year)?db.year:ys[0])
+}))
+$('help').onclick=()=>ask('Mapping woody cover','<p>Choose a watershed, then Set years. Place a circle or tap corners and finish a polygon. The entire plot must fit in one watershed.</p><p>Use Points or Freehand to trace crowns across the edge. Only the portion inside counts. Mark missing imagery unclear, never zero. Historical photos may shift between years. Check alignment and seams before interpreting changes.</p><p>Save draft asks to publish your work and download a resumable JSON. Open restores it. Complete each plot-year to export results. Group totals can overlap. Total cover counts each location once.</p><p>Use a separate browser profile on shared computers. Close the tab when finished.</p>',['Close'])
+async function begin(){
+ $('modal').oncancel=e=>{if(!started)e.preventDefault()}
+ ask('Konza Prairie · Research pilot','<p>Explore the imagery and trace woody cover by plot and year. Use an observer code instead of your name.</p><p>Edits stay in this browser until you choose to share them. Clearing site data removes the local draft.</p><p><b>Downloads require public sharing.</b> Each time you save a draft or finish, we’ll ask before publishing your entire project on GitHub and downloading your copy. Leave out names and sensitive information.</p><label>Observer code <input required id=observer maxlength=32 pattern="[a-zA-Z0-9_]{1,32}" placeholder="e.g. ZR01" autocomplete=off></label><p id=why role=alert></p>',['Agree and start'],()=>{})
+ $('why').textContent=window.lastError||''
+ $('form').onsubmit=async e=>{
+ e.preventDefault();let b=e.submitter;b.disabled=true
+ observer=$('observer').value
+ try{session=crypto.randomUUID();started=true;$('modal').close();$('form').reset();say('Editing locally')
+ let old;try{let raw=localStorage.getItem(key+observer);if(raw)old=validate(JSON.parse(raw))}catch{}
+ if(old?.plots.length){ask('Browser draft found','<p>Resume this observer’s previous draft? Resuming will open it in this session.</p>',['Resume draft','Start empty'],i=>load(i?blank():old));$('modal').oncancel=e=>e.preventDefault();$('modal').addEventListener('close',()=>{$('modal').oncancel=null},{once:true})}else load(blank())
+ }catch(err){$('why').textContent=err.message}finally{b.disabled=false}
+ }
+}
+begin()
+</script><script src="export.js"></script></body></html>
