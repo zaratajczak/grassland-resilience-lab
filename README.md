@@ -1,0 +1,1 @@
+Public Konza pilot records shared with permission. Each JSON contains the observer code, save time, draft or final status, and project. Use Open in the viewer to review a record. Treat these as unverified submissions.
