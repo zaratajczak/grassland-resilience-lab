@@ -5,7 +5,7 @@
 @media(max-width:760px){.layout{display:block}aside{margin-top:9px;height:auto}#maps{height:52dvh;min-height:340px}#maps.split{height:75dvh;min-height:520px}.tools,nav{gap:5px}header h1{font-size:21px}header .push{margin-left:0}header div:first-child{width:100%}button,select{min-height:42px}input,textarea{font-size:16px}#hint{font-size:13px}nav .push{margin-left:0}.badge{font-size:12px}#maps{flex:auto}}
 </style><body>
 <header><div><div class=tag>Konza Prairie &nbsp; / &nbsp; Research pilot</div><h1>Mapping woody cover</h1></div><div class="row push"><button id=help>Guide</button><button id=fresh>New project</button><button id=open>Open</button><button id=save>Save draft</button><button class=primary id=export>Finish &amp; download</button></div></header>
-<main><div class=row style="padding:8px 0"><select id=jump aria-label="Zoom to watershed"><option value="">All Konza</option></select><span id=receipt role=status></span><a class=push href="compare.html" target="_blank">Compare aerial photos</a></div><nav><button id=trace>Trace</button><button id=analysis>Analysis</button><span class=push></span><div id=years></div><button id=compare>Compare images</button><select id=refyear hidden aria-label="Reference image year"></select></nav>
+<main><div class=row style="padding:8px 0"><select id=jump aria-label="Zoom to watershed"><option value="">All Konza</option></select><span id=receipt role=status></span><button id="downloadMap" type="button">Download map</button><a class=push href="compare.html" target="_blank">Compare aerial photos</a></div><nav><button id=trace>Trace</button><button id=analysis>Analysis</button><span class=push></span><div id=years></div><button id=compare>Compare images</button><select id=refyear hidden aria-label="Reference image year"></select></nav>
 <div class=layout><div class=card>
 <div class=tools><button id=pan>Pan</button><button id=point>Points</button><button id=free>Freehand</button><button id=undo aria-label=Undo>↶ Undo</button><button id=redo aria-label=Redo>↷ Redo</button><button id=closePoly class=primary>Finish polygon</button><label class=push id=stylus><input type=checkbox id=pen>Pen mode</label><label><input type=checkbox id=lines checked>Watersheds</label><label><input type=checkbox id=smooth checked>Smooth</label></div>
 <div id=maps><section><canvas aria-label="Working image"></canvas><div class=badge></div><div class=zoom><button id=plus aria-label="Zoom in">+</button><button id=minus aria-label="Zoom out">−</button><button id=fit title="Zoom to plot" aria-label="Zoom to plot">◎</button><button id=home title="All Konza" aria-label="Show watershed">⛶</button></div><div class=scale></div></section><section hidden><canvas aria-label="Reference image"></canvas><div class=badge></div><div class=scale></div></section></div>
@@ -108,7 +108,7 @@ $('drop').onclick=()=>ask('Remove plot '+(db.index+1)+'?', '<p>This removes this
  if(!plot)overview()
 })
 function record(){if(plot)plot.obs[db.year]=o}
-function persist(){record();try{localStorage.setItem(key+observer,JSON.stringify(db));failedSave=false;$('autosave').textContent='Browser copy · Downloads require public sharing'}catch{failedSave=true;$('autosave').textContent='Browser storage unavailable. Use Save draft.'}}
+function persist(){record();try{localStorage.setItem(key+observer,JSON.stringify(db));failedSave=false;$('autosave').textContent='Browser copy · Project downloads require public sharing'}catch{failedSave=true;$('autosave').textContent='Browser storage unavailable. Use Save draft.'}}
 function guard(fn){
  if(!dirty)return fn()
  ask('Save changes to this plot?','<p>Plot '+(db.index+1)+' · '+db.year+'. A draft keeps unfinished outlines. Discard restores the last saved version.</p>',['Keep locally and continue','Discard changes','Stay here'],i=>{
@@ -250,6 +250,31 @@ function addPlot(q){
  if(db.plots.some(a=>dist(q.center,a.center)<.1))return msg('This center is already in use.',true)
  db.plots.push({...q,id:uid(),obs:{}});corners=[];switchTo(db.plots.length-1,db.year,true);setMode('point')
 }
+function paintPlots(ctx,c,main,d,w,h){
+ ctx.save();ctx.scale(d,d)
+ function line(v,color,closed=true,points=false){
+ ctx.beginPath();v.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...screen(p,c)));if(closed)ctx.closePath()
+ ctx.lineWidth=3.8;ctx.strokeStyle='#1118';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()
+ if(closed){ctx.fillStyle=color+'26';ctx.fill()}
+ if(points)v.forEach((p,i)=>{ctx.beginPath();ctx.arc(...screen(p,c),i===vertex?6:i===0?5:3.7,0,7);ctx.fillStyle=i===vertex?'#ff6a38':'white';ctx.fill();ctx.strokeStyle='#213932';ctx.lineWidth=1.4;ctx.stroke()})
+ }
+ for(let p of db.plots){
+ let [a,b]=screen(p.center,c),r=extent(p)/m,active=p===plot
+ if(a+r<0||b+r<0||a-r>w||b-r>h)continue
+ if(main){
+ if(analysis&&active){for(let y of overlay)for(let poly of p.obs[y].polys){if(!clippedCache.has(poly))clippedCache.set(poly,clip(poly.ring,p));for(let g of clippedCache.get(poly))line(g[0],colors[years.indexOf(y)])}}
+ else if(!analysis){let rec=p.obs[db.year]
+ rec?.polys.forEach((poly,i)=>{let sel=active&&mode==='edit'&&selected===i
+ ctx.globalAlpha=active?1:.66;line(sel&&moving?moving:poly.ring,palette[poly.type],true,sel);ctx.globalAlpha=1})
+ if(active&&o.v.length)line(o.v,palette[o.type],false,true)
+ if(active&&stroke)line(stroke,palette[o.type],false)
+ }}
+ ctx.beginPath();if(p.ring){p.ring.forEach((q,i)=>ctx[i?"lineTo":"moveTo"](...screen(q,c)));ctx.closePath()}else ctx.arc(a,b,r,0,7);ctx.lineWidth=4;ctx.strokeStyle='#10272099';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle=active?'white':'#ffe3a1';ctx.stroke()
+ ctx.font='bold 13px system-ui';ctx.fillStyle='#123c34';ctx.fillRect(a-15,b-r-12,30,22);ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(db.plots.indexOf(p)+1,a,b-r+4)
+ }
+ if(mode==='place'&&custom&&corners.length)line(corners,'#ffdc54',false,true)
+ ctx.restore()
+}
 function draw(){
  frame=0
  X=Math.max(box[0],Math.min(box[1],X));Y=Math.max(box[2],Math.min(box[3],Y))
@@ -278,28 +303,8 @@ function draw(){
  }
 
  let pane=panes.find(p=>p.c===c),main=pane===panes[0]
+ paintPlots(ctx,c,main,d,w,h)
  ctx.save();ctx.scale(d,d)
- function line(v,color,closed=true,points=false){
- ctx.beginPath();v.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...screen(p,c)));if(closed)ctx.closePath()
- ctx.lineWidth=3.8;ctx.strokeStyle='#1118';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()
- if(closed){ctx.fillStyle=color+'26';ctx.fill()}
- if(points)v.forEach((p,i)=>{ctx.beginPath();ctx.arc(...screen(p,c),i===vertex?6:i===0?5:3.7,0,7);ctx.fillStyle=i===vertex?'#ff6a38':'white';ctx.fill();ctx.strokeStyle='#213932';ctx.lineWidth=1.4;ctx.stroke()})
- }
- for(let p of db.plots){
- let [a,b]=screen(p.center,c),r=extent(p)/m,active=p===plot
- if(a+r<0||b+r<0||a-r>w||b-r>h)continue
- if(main){
- if(analysis&&active){for(let y of overlay)for(let poly of p.obs[y].polys){if(!clippedCache.has(poly))clippedCache.set(poly,clip(poly.ring,p));for(let g of clippedCache.get(poly))line(g[0],colors[years.indexOf(y)])}}
- else if(!analysis){let rec=p.obs[db.year]
- rec?.polys.forEach((poly,i)=>{let sel=active&&mode==='edit'&&selected===i
- ctx.globalAlpha=active?1:.66;line(sel&&moving?moving:poly.ring,palette[poly.type],true,sel);ctx.globalAlpha=1})
- if(active&&o.v.length)line(o.v,palette[o.type],false,true)
- if(active&&stroke)line(stroke,palette[o.type],false)
- }}
- ctx.beginPath();if(p.ring){p.ring.forEach((q,i)=>ctx[i?"lineTo":"moveTo"](...screen(q,c)));ctx.closePath()}else ctx.arc(a,b,r,0,7);ctx.lineWidth=4;ctx.strokeStyle='#10272099';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle=active?'white':'#ffe3a1';ctx.stroke()
- ctx.font='bold 13px system-ui';ctx.fillStyle='#123c34';ctx.fillRect(a-15,b-r-12,30,22);ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(db.plots.indexOf(p)+1,a,b-r+4)
- }
- if(mode==='place'&&custom&&corners.length)line(corners,'#ffdc54',false,true)
  if(main&&lens&&w>260&&h>250){let [a,b]=lens,x=a>w/2?72:w-72,y=h-85
  ctx.save();ctx.beginPath();ctx.arc(x,y,56,0,7);ctx.clip();ctx.drawImage(c,(a-28)*d,(b-28)*d,56*d,56*d,x-56,y-56,112,112);ctx.strokeStyle='white';ctx.lineWidth=5;ctx.stroke();ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#fe652a';ctx.fill();ctx.restore()}
  ctx.restore()
@@ -456,7 +461,7 @@ $('yearsBtn').onclick=()=>guard(()=>ask('Sampling years','<p>Results unlock once
 $('help').onclick=()=>ask('Mapping woody cover','<p>Choose a watershed, then Set years. Place a circle or tap corners and finish a polygon. The entire plot must fit in one watershed.</p><p>Use Points or Freehand to trace crowns across the edge. Only the portion inside counts. Mark missing imagery unclear, never zero. Historical photos may shift between years. Check alignment and seams before interpreting changes.</p><p>Save draft asks to publish your work and download a resumable JSON. Open restores it. Complete each plot-year to export results. Group totals can overlap. Total cover counts each location once.</p><p>Use a separate browser profile on shared computers. Close the tab when finished.</p>',['Close'])
 async function begin(){
  $('modal').oncancel=e=>{if(!started)e.preventDefault()}
- ask('Konza Prairie · Research pilot','<p>Explore the imagery and trace woody cover by plot and year. Use an observer code instead of your name.</p><p>Edits stay in this browser until you choose to share them. Clearing site data removes the local draft.</p><p><b>Downloads require public sharing.</b> Each time you save a draft or finish, we’ll ask before publishing your entire project on GitHub and downloading your copy. Leave out names and sensitive information.</p><label>Observer code <input required id=observer maxlength=32 pattern="[a-zA-Z0-9_]{1,32}" placeholder="e.g. ZR01" autocomplete=off></label><p id=why role=alert></p>',['Agree and start'],()=>{})
+ ask('Konza Prairie · Research pilot','<p>Explore the imagery and trace woody cover by plot and year. Use an observer code instead of your name.</p><p>Edits stay in this browser until you choose to share them. Clearing site data removes the local draft.</p><p><b>Project downloads require public sharing.</b> Each time you save a draft or finish, we’ll ask before publishing your entire project on GitHub and downloading your copy. Leave out names and sensitive information. Map PNGs stay on your device.</p><label>Observer code <input required id=observer maxlength=32 pattern="[a-zA-Z0-9_]{1,32}" placeholder="e.g. ZR01" autocomplete=off></label><p id=why role=alert></p>',['Agree and start'],()=>{})
  $('why').textContent=window.lastError||''
  $('form').onsubmit=async e=>{
  e.preventDefault();let b=e.submitter;b.disabled=true
@@ -468,4 +473,4 @@ async function begin(){
  }
 }
 begin()
-</script><script src="export.js"></script></body></html>
+</script><script src="export.js"></script><script src="map-png.js"></script></body></html>
