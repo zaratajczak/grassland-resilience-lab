@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Coauthor review | Grassland Resilience Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#153b37;font:16px/1.55 system-ui;display:grid;place-items:center;height:100dvh}
+main{padding:2rem;width:min(100%,30rem)}small{letter-spacing:.1em;color:#136454;font-weight:650}h1{font:normal 2rem Georgia;margin:.6rem 0}
+progress{width:100%;accent-color:#087866}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f7f6ef}
+</style></head>
+<body>
+<main><small>GRASSLAND RESILIENCE LAB</small><h1>Coauthor review</h1>
+<p role="status" id="status">Open the complete link provided by the research team, including everything after the # sign.</p>
+<progress hidden id="progress" max="20" value="0" aria-label="Loading the map"></progress>
+</main>
+<script>
+'use strict';
+const statusEl=document.querySelector('#status'),progress=document.querySelector('progress');
+window.addEventListener('hashchange',()=>location.reload());
+async function openViewer(){
+ const token=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(token))return;
+ if(!window.crypto?.subtle||!window.DecompressionStream){
+  statusEl.textContent='Open the link in a current version of Safari, Firefox, Chrome or Edge.';return
+ }
+ try {
+  const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  progress.hidden=false;
+  statusEl.textContent='Loading the encrypted map (40 MB)…';
+  const parts=new Array(20);
+  let next=0;
+  async function download(){
+   while(next<parts.length){
+    const i=next++;
+    let done=false;
+    for(let n=0;n<3&&!done;n++){
+     try{
+      const response=await fetch('./part'+String(i).padStart(2,'0'),{credentials:'omit',referrerPolicy:'no-referrer',cache:n?'reload':'default'});
+      if(!response.ok)throw Error();
+      const bytes=await response.arrayBuffer();
+      if(bytes.byteLength!==(i===19?1621687:2000000))throw Error();
+      parts[i]=bytes;progress.value++;done=true;
+     }catch{if(n===2)throw Error();await new Promise(resolve=>setTimeout(resolve,900))}
+    }
+   }
+  }
+  await Promise.all(Array.from({length:4},download));
+  statusEl.textContent='Opening the map…';
+  const data=new Uint8Array(await new Blob(parts).arrayBuffer());
+  const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
+  const html=await new Response(new Blob([decrypted]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+  const frame=document.createElement('iframe');
+  frame.title='Konza woody cover review';frame.referrerPolicy='no-referrer';
+  frame.src=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  document.body.replaceChildren(frame);
+ } catch {
+  progress.hidden=true;
+  statusEl.textContent='The map could not be opened. Check your connection and reopen the complete link from the research team.';
+ }
+}
+openViewer();
+</script></body></html>
